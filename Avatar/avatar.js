@@ -46,13 +46,45 @@ class EyeTracker {
       this.lastMoveAt = Date.now();
     };
 
-    window.addEventListener('mousemove', this._handleMouseMove);
-
     if (container.dataset.debug === 'true') {
       this._initDebugMode();
     }
 
-    this._raf = requestAnimationFrame(this._tick.bind(this));
+    /* The loop only runs when there is a cursor to follow and the avatar
+       is on screen. Eyes sit centred the rest of the time. */
+    this.canHover = window.matchMedia('(hover: hover)');
+    this.onScreen = true;
+    this._raf     = null;
+    this._frame   = this._tick.bind(this);
+    this._centre();
+
+    this.canHover.addEventListener?.('change', () => this._sync());
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(([entry]) => {
+        this.onScreen = entry.isIntersecting;
+        this._sync();
+      }).observe(container);
+    }
+    window.addEventListener('mousemove', this._handleMouseMove);
+    this._sync();
+  }
+
+  _centre() {
+    for (const eye of this.eyes) {
+      eye.x = eye.y = 0;
+      eye.el.style.transform = 'translate(-50%, -50%)';
+    }
+  }
+
+  _sync() {
+    const run = this.canHover.matches && this.onScreen;
+    if (run && !this._raf) {
+      this._raf = requestAnimationFrame(this._frame);
+    } else if (!run && this._raf) {
+      cancelAnimationFrame(this._raf);
+      this._raf = null;
+    }
+    if (!this.canHover.matches) this._centre();
   }
 
   _lerp(current, target, t) {
@@ -105,7 +137,7 @@ class EyeTracker {
       eye.el.style.transform = `translate(calc(-50% + ${eye.x}px), calc(-50% + ${eye.y}px))`;
     }
 
-    this._raf = requestAnimationFrame(this._tick.bind(this));
+    this._raf = requestAnimationFrame(this._frame);
   }
 
   /**

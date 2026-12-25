@@ -39,6 +39,7 @@ function getDb() {
 ───────────────────────────────────────────────────────────── */
 let sections          = [];  // { el, inner } for all .panel elements
 let sectionScrollTops = new Map(); // cached absolute scroll positions
+let sectionHeights    = new Map(); // cached block heights
 let scrollRAF         = null;
 
 /* Tell the stylesheet that JS is alive, so .panel-inner may start
@@ -51,15 +52,19 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+/* Narrow screens, plus short touch screens (phones held sideways). Keep
+   identical to the mobile @media query in style.css. */
+const MOBILE_QUERY = '(max-width: 767px), (max-height: 500px) and (pointer: coarse)';
+const mobileLayout = window.matchMedia(MOBILE_QUERY);
+
 /* Scroll effects are desktop-only. On a phone the dwell and the parallax
    are pure cost: NN/G's scrolljacking study found small screens and
    touch-only input make altered scroll behaviour markedly more
    disorienting, and a section that holds for an extra 20vh on desktop
-   feels like a stuck page on mobile. Below this width every panel is a
-   plain 100vh block in normal document flow. */
-const MOTION_MIN_WIDTH = 768;
+   feels like a stuck page on mobile. There every panel is a plain block
+   in normal document flow. */
 const motionEnabled = () =>
-  !prefersReducedMotion.matches && window.innerWidth >= MOTION_MIN_WIDTH;
+  !prefersReducedMotion.matches && !mobileLayout.matches;
 
 /* Dwell — how far you scroll while a section is pinned.
    Deliberately small. Dwell buys animation room, not content: every extra
@@ -116,7 +121,9 @@ function escapeHtml(str) {
  * Also works mid-scroll because rect.top + scrollY = absolute position.
  */
 function getAbsoluteTop(el) {
-  return el.getBoundingClientRect().top + window.scrollY;
+  let top = 0;
+  for (let node = el; node; node = node.offsetParent) top += node.offsetTop;
+  return top;
 }
 
 function clamp(value, min = 0, max = 1) {
@@ -220,6 +227,8 @@ function setStoryBlockHeights() {
   if (!motionEnabled()) {
     document.querySelectorAll('.story-block').forEach(block => {
       block.style.height = '';
+      const panel = block.querySelector('.panel');
+      if (panel) panel.style.top = '';
     });
     return;
   }
@@ -230,12 +239,11 @@ function setStoryBlockHeights() {
 
     let extra = baseDwellVh();
 
-    // Card sections: add only the overflow they actually have.
-    const inner = panel.querySelector('.panel-inner');
-    if (inner) {
-      const overflow = inner.scrollHeight - panel.clientHeight;
-      if (overflow > 0) extra += Math.ceil((overflow / vh) * 100);
-    }
+    /* A tall panel pins once its bottom reaches the window's bottom, and
+       its block gets the extra height that takes. */
+    const overflow = Math.max(panel.offsetHeight - vh, 0);
+    panel.style.top = overflow ? `${-overflow}px` : '';
+    if (overflow) extra += Math.ceil((overflow / vh) * 100);
 
     // Explicit override wins, but only upward — never shorten a section
     // below the room its own content needs.
@@ -251,8 +259,14 @@ function onScroll() {
   if (scrollRAF) return;
   scrollRAF = requestAnimationFrame(() => {
     updateProgressBar();
-    updateActiveNav();
-    updateParallax();
+    /* On a phone nothing else depends on scroll position: the panels are
+       static and the menu is restyled when it opens. */
+    if (mobileLayout.matches) {
+      tuckMenuButton();
+    } else {
+      updateActiveNav();
+      updateParallax();
+    }
     scrollRAF = null;
   });
 }
@@ -264,11 +278,41 @@ function initScrollStory() {
   window.addEventListener('scroll', onScroll, { passive: true });
 
   // Recalculate on resize
+  let lastWidth = window.innerWidth;
   window.addEventListener('resize', () => {
-    setStoryBlockHeights();
-    computeSectionPositions();
-    updateParallax();
+    /* A phone resizes every time its address bar slides; only the
+       scroll range changes then. */
+    if (mobileLayout.matches && window.innerWidth === lastWidth) {
+      measureScrollRange();
+      return;
+    }
+    lastWidth = window.innerWidth;
+    remeasure();
   }, { passive: true });
+  mobileLayout.addEventListener?.('change', () => {
+    document.getElementById('mob-menu-btn')?.classList.remove('is-tucked');
+    remeasure();
+  });
+
+  observePanels();
+}
+
+/** Re-run everything that depends on layout. */
+function remeasure() {
+  setStoryBlockHeights();
+  computeSectionPositions();
+  updateParallax();
+  updateActiveNav();
+  measureScrollRange();
+  updateProgressBar();
+}
+
+/* Fonts, images and late content change panel heights. */
+let panelObserver = null;
+function observePanels() {
+  if (!window.ResizeObserver) return;
+  panelObserver ||= new ResizeObserver(() => requestAnimationFrame(remeasure));
+  document.querySelectorAll('.story-block > .panel, #contact').forEach(el => panelObserver.observe(el));
 }
 
 /**
@@ -281,10 +325,6 @@ function updateParallax() {
   if (!motionEnabled()) {
     updateHeroSequence(true);
     sections.forEach(({ el, inner }) => {
-      el.style.setProperty('--panel-stage-y', '0px');
-      el.style.setProperty('--panel-stage-x', '0px');
-      el.style.setProperty('--panel-stage-scale', '1');
-      el.style.setProperty('--panel-stage-rotate', '0deg');
       el.style.setProperty('--panel-stage-opacity', '1');
       el.style.setProperty('--panel-progress', '1');
       inner?.classList.add('in-view');
@@ -292,7 +332,6 @@ function updateParallax() {
         inner.style.setProperty('--panel-opacity', '1');
         inner.style.setProperty('--panel-shift-y', '0px');
         inner.style.setProperty('--panel-scale', '1');
-        inner.style.setProperty('--panel-blur', '0px');
       }
       updateRevealElement(el.querySelector('.panel-title'), 1);
       updateRevealElement(el.querySelector('.panel-tagline'), 1);
@@ -309,34 +348,28 @@ function updateParallax() {
   updateHeroSequence();
 
   const viewportH = window.innerHeight;
-  const viewportCenter = window.scrollY + viewportH * 0.52;
+  const scrollY = window.scrollY;
+  const viewportCenter = scrollY + viewportH * 0.52;
 
   sections.forEach(({ el, inner }) => {
     if (!inner) return;
 
     const block = el.closest('.story-block') || el;
+    /* Cached: reading layout here, between style writes, forces reflows. */
     const blockTop = sectionScrollTops.get(el.id) ?? getAbsoluteTop(block);
-    const blockH = block.offsetHeight || viewportH;
+    const blockH = sectionHeights.get(el.id) || viewportH;
     const motion = getSectionMotion(el.id);
     const depth = motion.depth ?? (block.classList.contains('story-block') ? 18 : 12);
 
     const travelStart = blockTop - viewportH * 0.74;
     const travelEnd = blockTop + blockH - viewportH * 0.12;
-    const progress = clamp((window.scrollY - travelStart) / Math.max(travelEnd - travelStart, 1));
+    const progress = clamp((scrollY - travelStart) / Math.max(travelEnd - travelStart, 1));
     const settle = easeOutCubic(clamp(progress / 0.16));
     const hold = clamp((progress - 0.16) / 0.56);
     const exit = easeInOutSine(clamp((progress - 0.78) / 0.18));
     const focusDistance = Math.abs((blockTop + blockH * 0.5) - viewportCenter);
     const focus = clamp(1 - focusDistance / (viewportH * 0.9));
 
-    const panelEnterY = lerp(18, 0, settle);
-    const panelExitY = lerp(0, -8, exit);
-    const panelY = panelEnterY + panelExitY;
-    const panelEnterX = lerp(-88, 0, settle);
-    const panelExitX = lerp(0, 108, exit);
-    const panelX = panelEnterX + panelExitX;
-    const panelScale = progress < 0.78 ? lerp(1.018, 1, settle) : lerp(1, 0.992, exit);
-    const panelRotate = progress < 0.74 ? lerp(-12, 0, settle) : lerp(0, 16, exit);
     const panelOpacity = progress < 0.9
       ? clamp(0.86 + settle * 0.14 + focus * 0.04, 0, 1)
       : clamp(1 - ((progress - 0.9) / 0.1) * 0.14, 0.86, 1);
@@ -348,10 +381,6 @@ function updateParallax() {
     const opacity = clamp(0.18 + settle * 0.82 + focus * 0.03, 0, 1);
     const scale = 1;
 
-    el.style.setProperty('--panel-stage-y', `${panelY.toFixed(2)}px`);
-    el.style.setProperty('--panel-stage-x', `${panelX.toFixed(2)}px`);
-    el.style.setProperty('--panel-stage-scale', panelScale.toFixed(3));
-    el.style.setProperty('--panel-stage-rotate', `${panelRotate.toFixed(2)}deg`);
     el.style.setProperty('--panel-stage-opacity', panelOpacity.toFixed(3));
     el.style.setProperty('--panel-progress', progress.toFixed(3));
 
@@ -360,7 +389,6 @@ function updateParallax() {
     inner.style.setProperty('--panel-opacity', opacity.toFixed(3));
     inner.style.setProperty('--panel-shift-y', `${totalY.toFixed(2)}px`);
     inner.style.setProperty('--panel-scale', scale.toFixed(3));
-    inner.style.setProperty('--panel-blur', '0px');
 
     const title = el.querySelector('.panel-title');
     const tagline = el.querySelector('.panel-tagline');
@@ -439,15 +467,20 @@ function initReveal() {
 ───────────────────────────────────────────────────────────── */
 const progressBar = document.getElementById('progress-bar');
 
+/* Cached: scrollHeight forces layout, too costly to read on every scroll. */
+let maxScroll = 0;
+function measureScrollRange() {
+  maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+}
+
 function updateProgressBar() {
-  if (!progressBar) return;
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  if (maxScroll <= 0) return;
+  if (!progressBar || maxScroll <= 0) return;
   const progress = Math.min(window.scrollY / maxScroll, 1);
   progressBar.style.transform = `scaleX(${progress})`;
 }
 
 function initProgressBar() {
+  measureScrollRange();
   updateProgressBar();
 }
 
@@ -467,6 +500,7 @@ function computeSectionPositions() {
   sections.forEach(({ el }) => {
     const block = el.closest('.story-block') || el;
     sectionScrollTops.set(el.id, getAbsoluteTop(block));
+    sectionHeights.set(el.id, block.offsetHeight);
   });
 }
 
@@ -491,7 +525,9 @@ function updateActiveNav() {
 }
 
 function scrollToSection(targetId) {
-  const top = sectionScrollTops.get(targetId);
+  /* On a phone lazy images and late content shift things after the
+     positions were cached, so measure at the moment of the jump. */
+  const top = mobileLayout.matches ? null : sectionScrollTops.get(targetId);
   if (top != null) {
     window.scrollTo({ top, behavior: 'smooth' });
   } else {
@@ -528,7 +564,13 @@ function initJumpButtons() {
   if (skip) {
     skip.addEventListener('click', (e) => {
       e.preventDefault();
-      scrollToSection(skip.getAttribute('href').slice(1));
+      const id = skip.getAttribute('href').slice(1);
+      scrollToSection(id);
+      const target = document.getElementById(id);
+      if (target) {
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
     });
   }
 }
@@ -553,6 +595,19 @@ function initCvLink() {
 }
 
 
+/* The menu button sits over the text on a phone: tuck it away while
+   scrolling down, bring it back on the way up. */
+let lastScrollY = 0;
+function tuckMenuButton() {
+  const btn = document.getElementById('mob-menu-btn');
+  const y = window.scrollY;
+  if (!btn || Math.abs(y - lastScrollY) < 6) return;
+  btn.classList.toggle('is-tucked',
+    y > lastScrollY && y > 80 && btn.getAttribute('aria-expanded') !== 'true');
+  lastScrollY = y;
+}
+
+
 /* ─────────────────────────────────────────────────────────────
    8. MOBILE MENU
 ───────────────────────────────────────────────────────────── */
@@ -567,21 +622,46 @@ function initMobileMenu() {
      — and an aria-hidden container full of focusable buttons is invalid
      ARIA besides. The CSS visibility rule handles the tab order; this
      keeps the accessibility tree honest. */
+  /* overflow:hidden alone does not stop touch scrolling on older iOS, so
+     drags are also cancelled unless the menu itself can take them. */
+  let touchY = 0;
+  function onTouchStart(e) { touchY = e.touches[0].clientY; }
+  function onTouchMove(e) {
+    const dy = e.touches[0].clientY - touchY;
+    touchY = e.touches[0].clientY;
+    const atTop    = nav.scrollTop <= 0;
+    const atBottom = nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 1;
+    if (!nav.contains(e.target) || (dy > 0 && atTop) || (dy < 0 && atBottom)) {
+      if (e.cancelable) e.preventDefault();
+    }
+  }
+  function lockScroll(on) {
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    document.body.style.overflow = on ? 'hidden' : '';
+    const toggle = on ? 'addEventListener' : 'removeEventListener';
+    document[toggle]('touchstart', onTouchStart, { passive: true });
+    document[toggle]('touchmove', onTouchMove, { passive: false });
+  }
+
   function openMenu() {
+    computeSectionPositions();
+    updateActiveNav();
+    btn.classList.remove('is-tucked');
+    nav.scrollTop = 0;
     nav.classList.add('open');
     nav.setAttribute('aria-hidden', 'false');
     btn.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
+    lockScroll(true);
     /* Move focus into the overlay so a keyboard user lands on the menu
        they just opened rather than staying behind it. */
-    nav.querySelector('.mob-nav-item')?.focus();
+    nav.querySelector('.mob-nav-item')?.focus({ preventScroll: true });
   }
 
   function closeMenu({ restoreFocus = true } = {}) {
     nav.classList.remove('open');
     nav.setAttribute('aria-hidden', 'true');
     btn.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
+    lockScroll(false);
     /* Focus would otherwise be stranded on a button that just became
        invisible, which drops the keyboard user back to the top of the
        document on their next Tab. */
@@ -592,18 +672,23 @@ function initMobileMenu() {
     nav.classList.contains('open') ? closeMenu() : openMenu();
   });
 
-  // Close on overlay background click
+  /* Nav items close the menu then scroll; a tap on the background just
+     closes it. Delegated, so sections added in the editor work too. */
   nav.addEventListener('click', (e) => {
-    if (e.target === nav) closeMenu();
-  });
-
-  // Nav items: close menu then scroll
-  nav.querySelectorAll('.mob-nav-item').forEach(item => {
-    item.addEventListener('click', () => {
+    const item = e.target.closest('.mob-nav-item');
+    if (item) {
       const targetId = item.dataset.target;
       closeMenu({ restoreFocus: false });
       setTimeout(() => scrollToSection(targetId), 300);
-    });
+    } else if (!e.target.closest('li')) {
+      closeMenu();
+    }
+  });
+
+  /* Rotating into the desktop layout hides the hamburger, so never leave
+     the overlay open behind it. */
+  mobileLayout.addEventListener?.('change', () => {
+    if (nav.classList.contains('open')) closeMenu({ restoreFocus: false });
   });
 
   // Close on Escape
@@ -683,8 +768,7 @@ function renderProjects(rows) {
   if (!container) return;
   container.innerHTML = rows.map(buildProjectCard).join('');
   prepareCardMotion(container);
-  updateParallax();
-  window.railRemeasure?.();
+  remeasure();
 }
 
 function renderCertificates(rows) {
@@ -692,8 +776,7 @@ function renderCertificates(rows) {
   if (!container) return;
   container.innerHTML = rows.map(buildCertCard).join('');
   prepareCardMotion(container);
-  updateParallax();
-  window.railRemeasure?.();
+  remeasure();
 }
 
 async function loadProjects() {
@@ -1137,6 +1220,8 @@ window.addEventListener('load', () => {
   computeSectionPositions();
   updateParallax();
   updateActiveNav();
+  measureScrollRange();
+  updateProgressBar();
 });
 
 /* Content from Supabase changes how tall every panel is and can reorder
@@ -1148,8 +1233,6 @@ window.addEventListener('site-content-ready', () => {
     inner: el.querySelector('.panel-inner, .panel-text'),
   }));
   prepareTextReveals();
-  setStoryBlockHeights();
-  computeSectionPositions();
-  updateParallax();
-  updateActiveNav();
+  observePanels();
+  remeasure();
 });
