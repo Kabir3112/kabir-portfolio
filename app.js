@@ -636,7 +636,7 @@ const PDF = {
 const FALLBACK_PROJECTS = [
   {
     title: 'TicketSphere',
-    description: 'A digital ticketing platform designed and built during an intensive one-week design sprint at King’s Business School. Taken from concept to a live website and app prototype in five days. Awarded 2nd place for best website and app by students and industry panellists.',
+    description: 'A dual-sided digital ticketing platform taken from concept to a live website and app prototype during an intensive one-week design sprint at King’s Business School. I ran user research, problem framing, scoping and Figma prototyping, and we placed 2nd of roughly eight teams, voted by students and an industry panel.',
     project_url: 'https://v0-ticketsphere.vercel.app',
     prototype_url: PDF.ticketspherePrototype,
     certificate_url: ''

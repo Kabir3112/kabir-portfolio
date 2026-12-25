@@ -226,12 +226,13 @@ The tech obsession started with reading about Steve Jobs in middle school. Follo
  'cream', 60),
 
 ('finiq', 'story', 'FinIQ',
- 'Bengaluru, India · Jun 2023 to Jul 2025', 'FinIQ', 'Product Application Consultant',
+ 'Bengaluru, India · Jun 2023 to Jul 2025', 'FinIQ', 'Application Consultant',
  'From testing systems to testing what I really want.',
  'Rewinding two years: FinIQ builds structured products platforms for banks globally, and I spent two years delivering them.
 
 - Led delivery and testing of structured products across equity, credit, and FX
-- Automated regression testing using SQL, which cut out a big chunk of manual effort
+- Managed automated regression testing built with SQL and Python, which cut manual effort by more than half
+- Used SQL to pull and validate test data and run root-cause analysis on client-reported issues
 - Provided on-site support for a leading institutional digital bank in North America
 - Collaborated with international clients across time zones
 
@@ -239,21 +240,21 @@ The tech obsession started with reading about Steve Jobs in middle school. Follo
  'green', 50),
 
 ('kings', 'story', 'Now',
- 'London, UK · Sep 2025 to Sep 2026', 'What I''m Doing Now', 'MSc Management and Technological Change · King''s College London',
- 'When curiosity gets serious, you move cities.',
- 'A year in London on the MSc, after two years at FinIQ building structured-products platforms for global banks. I wanted global perspectives, a deeper understanding of tech transformation, and a head start on an AI-driven future. New people, new cultures, new experiences: that part needed no convincing.
+ 'London, UK · Now', 'What I''m Doing Now', 'Building, prototyping with AI, and open to new roles',
+ 'Just finished the MSc. Now putting it to work.',
+ 'Fresh off my MSc at King''s College London (Pass with Merit). Right now I''m building hands-on: using AI to design and ship working prototypes, and sharpening the skills that don''t come from a classroom. And yes, actively looking for my next role in product and consulting.
 
-- Change management & leadership in tech environments
-- Design sprints & rapid prototyping
-- Working across diverse, international teams',
+- Prototyping with AI: turning ideas into working demos fast
+- Sharpening product, delivery and design-sprint skills
+- Open to product and consulting roles',
  'green', 10),
 
 ('dissertation', 'story', 'Research',
  'Research · 2025 to 2026', 'Research', 'MSc dissertation · AI and authority in organisations',
- 'AI is changing roles. I''m studying the humans in between.',
- 'Working with a fintech firm, I''m finding that as AI tools spread, the people who master them fastest often become the ones colleagues turn to, earning real influence that doesn''t always match their job title.
+ 'AI is changing roles. I studied the humans in between.',
+ 'Working with a fintech firm, I found that as AI tools spread, the people who master them fastest often become the ones colleagues turn to, earning real influence that doesn''t always match their job title.
 
-- Interviews across roles and levels of seniority
+- Six fieldwork interviews across roles and levels of seniority
 - How managers respond when expertise shifts
 - Qualitative research, stakeholder interviews, extensive literature review
 
@@ -326,7 +327,7 @@ insert into site_settings (key, value) values
   ('hero.pitch',       'FinTech consultant turned AI-curious researcher. Two years delivering structured products for global banks, now in London researching how AI is reshaping who holds authority inside organisations. Below: where I am, and how I got here.'),
   ('hero.proof1',      '<strong>2 years</strong> FinTech delivery, Bengaluru & on-site North America'),
   ('hero.proof2',      '<strong>Equity · Credit · FX</strong> structured products'),
-  ('hero.proof3',      '<strong>SQL automation</strong> that cut manual regression testing'),
+  ('hero.proof3',      '<strong>SQL & Python automation</strong> that cut manual regression testing by half'),
   ('hero.quip1',       'They''re not staring…'),
   ('hero.quip2',       'they''re networking.'),
   ('hero.cta_primary', 'See my work'),

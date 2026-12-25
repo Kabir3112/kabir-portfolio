@@ -109,7 +109,7 @@ create policy "Public insert contact"     on contact_submissions     for insert 
 insert into projects (title, description, project_url) values
   (
     'TicketSphere',
-    'A digital ticketing platform designed and built during an intensive one-week design sprint at King''s Business School. Taken from concept to a live website and app prototype in five days. Awarded 2nd place for best website and app by students and industry panellists.',
+    'A dual-sided digital ticketing platform taken from concept to a live website and app prototype during an intensive one-week design sprint at King''s Business School. I ran user research, problem framing, scoping and Figma prototyping, and we placed 2nd of roughly eight teams, voted by students and an industry panel.',
     'https://v0-ticketsphere.vercel.app'
   ),
   (
