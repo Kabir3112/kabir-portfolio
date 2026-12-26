@@ -27,14 +27,42 @@
 
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="Avatar/avatar.css" />
+  <link rel="stylesheet" href="now-lab.css" />
+  <link rel="stylesheet" href="intro.css" />
 
   <!-- Prevent browser scroll restoration on reload -->
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
+    /* Face intro: first visit only, never with reduced motion. */
+    (function () {
+      var seen = false;
+      try { seen = localStorage.getItem('introSeen') === '1'; } catch (e) {}
+      if (/[?&]intro/.test(location.search) ||
+          (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        document.documentElement.classList.add('has-intro');
+      }
+    })();
   </script>
 </head>
 <body>
+
+  <!-- Face intro, see intro.js -->
+  <div id="intro">
+    <span class="intro__ring" style="--size:min(78vw,520px); --depth:50px; --spin:14s" aria-hidden="true"></span>
+    <span class="intro__ring" style="--size:min(112vw,780px); --depth:90px; --spin:22s" aria-hidden="true"></span>
+    <div class="intro__stage">
+      <div class="intro__figure">
+        <div class="avatar-wrapper">
+          <img class="avatar-face" src="Avatar/face.webp" alt="" draggable="false" width="800" height="840" />
+          <img class="eyeball eye-left"  src="Avatar/eyeball.webp" alt="" draggable="false" />
+          <img class="eyeball eye-right" src="Avatar/eyeball.webp" alt="" draggable="false" />
+        </div>
+      </div>
+    </div>
+    <p class="intro__hello">Hi, I'm Kabir.</p>
+    <button type="button" class="intro__enter">Scroll or tap to enter</button>
+  </div>
 
   <!-- Progress bar -->
   <div id="progress-bar" aria-hidden="true"></div>
@@ -159,26 +187,56 @@
     ───────────────────────────────────────────── -->
     <div class="story-block">
       <section id="kings" class="panel" data-theme="green" style="z-index:2">
-        <div class="panel-media">
-          <figure class="media-card media-card--logo" style="--x:16%; --y:22%; --w:58%; --tilt:2.5deg; --ar:1.85/1; --d:0">
-            <img src="images/KCL.webp" alt="King's College London logo" loading="lazy" />
-          </figure>
-          <figure class="media-card" style="--x:10%; --y:60%; --w:62%; --tilt:-2deg; --ar:16/9; --d:0.06">
-            <img src="images/London.webp" alt="London skyline" loading="lazy" />
-          </figure>
+        <div class="now-intro">
+          <div class="panel-media">
+            <figure class="media-card media-card--logo" style="--x:16%; --y:22%; --w:58%; --tilt:2.5deg; --ar:1.85/1; --d:0">
+              <img src="images/KCL.webp" alt="King's College London logo" loading="lazy" />
+            </figure>
+            <figure class="media-card" style="--x:10%; --y:60%; --w:62%; --tilt:-2deg; --ar:16/9; --d:0.06">
+              <img src="images/London.webp" alt="London skyline" loading="lazy" />
+            </figure>
+          </div>
+          <div class="panel-inner">
+            <p class="panel-meta" data-field="meta">London, UK · Now</p>
+            <h2 class="panel-title" data-field="title">What I'm Doing Now</h2>
+            <p class="panel-role" data-field="role">Building, prototyping with AI, and open to new roles</p>
+            <p class="panel-tagline" data-field="tagline">Just finished the MSc. Now putting it to work.</p>
+            <div class="panel-body" data-field="body">
+              <p>Fresh off my MSc at King's College London (Pass with Merit). Right now I'm building hands-on: using AI to design and ship working prototypes, and sharpening the skills that don't come from a classroom. And yes, actively looking for my next role in product and consulting.</p>
+              <ul>
+                <li>Prototyping with AI: turning ideas into working demos fast</li>
+                <li>Sharpening product, delivery and design-sprint skills</li>
+                <li>Open to product and consulting roles</li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <div class="panel-inner">
-          <p class="panel-meta" data-field="meta">London, UK · Now</p>
-          <h2 class="panel-title" data-field="title">What I'm Doing Now</h2>
-          <p class="panel-role" data-field="role">Building, prototyping with AI, and open to new roles</p>
-          <p class="panel-tagline" data-field="tagline">Just finished the MSc. Now putting it to work.</p>
-          <div class="panel-body" data-field="body">
-            <p>Fresh off my MSc at King's College London (Pass with Merit). Right now I'm building hands-on: using AI to design and ship working prototypes, and sharpening the skills that don't come from a classroom. And yes, actively looking for my next role in product and consulting.</p>
-            <ul>
-              <li>Prototyping with AI: turning ideas into working demos fast</li>
-              <li>Sharpening product, delivery and design-sprint skills</li>
-              <li>Open to product and consulting roles</li>
-            </ul>
+
+        <div class="now-lab" id="nowLab">
+          <div class="lab-head">
+            <p class="panel-meta">On the bench</p>
+            <h3 class="lab-head__title">What I'm building</h3>
+            <p class="lab-head__hint">Grab a charm and swing it. Move around the keys to paint with light.</p>
+          </div>
+          <div class="lab-grid">
+            <div class="lab-stage">
+              <canvas class="lab-silk" aria-hidden="true"></canvas>
+              <div class="lab-chain" aria-hidden="true">
+                <svg class="lab-clasp" width="600" height="640" viewBox="0 0 600 640">
+                  <defs><linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#6d726c"/><stop offset=".3" stop-color="#f4f6f1"/><stop offset=".55" stop-color="#8d938b"/><stop offset=".8" stop-color="#e3e6df"/><stop offset="1" stop-color="#5d625c"/>
+                  </linearGradient></defs>
+                  <path d="M270 88V48a30 30 0 0 1 60 0v40" fill="none" stroke="url(#chrome)" stroke-width="13"/>
+                  <rect x="246" y="82" width="108" height="46" rx="8" fill="url(#chrome)"/>
+                  <circle cx="264" cy="112" r="7" fill="#4b504a" stroke="#eef0ea" stroke-width="2"/>
+                  <rect x="270" y="130" width="60" height="22" rx="4" fill="url(#chrome)"/>
+                  <rect x="285" y="150" width="30" height="16" rx="3" fill="url(#chrome)"/>
+                  <circle cx="300" cy="206" r="46" fill="none" stroke="url(#chrome)" stroke-width="10"/>
+                </svg>
+              </div>
+              <button type="button" class="lab-symmetry">Symmetry &times;6</button>
+            </div>
+            <ul class="lab-list"></ul>
           </div>
         </div>
       </section>
@@ -535,6 +593,9 @@
   <script defer src="config.js"></script>
   <script defer src="site-content.js"></script>
   <script defer src="Avatar/avatar.js"></script>
+  <script defer src="now-lab.js"></script>
+  <script defer src="intro.js"></script>
+  <script defer src="cursor-trail.js"></script>
   <script defer src="app.js"></script>
 </body>
 </html>

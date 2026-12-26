@@ -1,0 +1,84 @@
+/* INTRO — see intro.js. Hidden unless the head script asks for it. */
+#intro { display: none; }
+
+.has-intro #intro {
+  --x: 0;
+  --y: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #2c4a2e, #111 68%);
+  color: var(--cream);
+  transition: opacity 0.55s ease 0.2s, visibility 0s linear 0.75s;
+}
+
+/* Rings that drift against the pointer, for depth. */
+.intro__ring {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: var(--size);
+  aspect-ratio: 1;
+  border: 1px solid rgba(237, 234, 222, 0.13);
+  border-radius: 50%;
+  translate: calc(-50% - var(--x) * var(--depth)) calc(-50% - var(--y) * var(--depth));
+  transition: translate 0.4s ease-out;
+  animation: introSpin var(--spin) linear infinite;
+}
+.intro__ring::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green-light);
+}
+@keyframes introSpin { to { rotate: 1turn; } }
+
+.intro__stage { position: relative; perspective: 800px; }
+.intro__figure {
+  width: min(58vw, 40vh, 330px);
+  transform: rotateY(calc(var(--x) * 22deg)) rotateX(calc(var(--y) * -16deg));
+  transform-origin: 50% 60%;
+  transition: transform 0.25s ease-out;
+  cursor: pointer;
+  animation: introRise 0.6s var(--ease) both;
+  /* The portrait is cut off at the chest: fade that edge out. */
+  -webkit-mask-image: linear-gradient(#000 80%, transparent);
+  mask-image: linear-gradient(#000 80%, transparent);
+}
+@keyframes introRise { from { opacity: 0; translate: 0 34px; scale: 0.92; } }
+.intro__figure.is-hopping { animation: introHop 0.5s var(--ease); }
+@keyframes introHop { 40% { translate: 0 -22px; scale: 1.05; } }
+
+.intro__hello {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  line-height: 1.1;
+}
+.intro__enter {
+  position: relative;
+  min-height: 44px;
+  padding: 0 1.4rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid rgba(237, 234, 222, 0.3);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.intro__enter:hover, .intro__enter:focus-visible { border-color: var(--green-light); }
+
+/* Leaving: zoom in between the eyes and open onto the site. */
+#intro.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+#intro .intro__stage { transition: transform 0.75s cubic-bezier(0.6, 0, 0.85, 0.4); transform-origin: 52% 36%; }
+#intro.is-leaving .intro__stage { transform: scale(6); }
