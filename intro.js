@@ -1,6 +1,5 @@
-/* INTRO — the animated face shown before the site on a first visit.
-   The <head> script in index.html decides whether it runs (and adds
-   .has-intro); add ?intro to the address to see it again. */
+/* INTRO — the animated face shown before the site on every visit.
+   The <head> script in index.html adds .has-intro. */
 (function () {
   'use strict';
 
@@ -18,7 +17,6 @@
     done = true;
     intro.classList.add('is-leaving');
     window.removeEventListener('keydown', onKey);
-    try { localStorage.setItem('introSeen', '1'); } catch { /* private mode */ }
     setTimeout(() => {
       window.removeEventListener('wheel', hold);
       window.removeEventListener('touchmove', hold);

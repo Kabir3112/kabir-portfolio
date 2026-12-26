@@ -82,3 +82,11 @@
 #intro.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
 #intro .intro__stage { transition: transform 0.75s cubic-bezier(0.6, 0, 0.85, 0.4); transform-origin: 52% 36%; }
 #intro.is-leaving .intro__stage { transform: scale(6); }
+
+/* Reduced motion: the intro still shows, but holds still. */
+@media (prefers-reduced-motion: reduce) {
+  .has-intro #intro .intro__ring,
+  .has-intro #intro .intro__figure { animation: none; }
+  .has-intro #intro .intro__figure { transform: none; }
+  #intro.is-leaving .intro__stage { transform: none; }
+}

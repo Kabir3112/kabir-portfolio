@@ -34,15 +34,8 @@
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
-    /* Face intro: first visit only, never with reduced motion. */
-    (function () {
-      var seen = false;
-      try { seen = localStorage.getItem('introSeen') === '1'; } catch (e) {}
-      if (/[?&]intro/.test(location.search) ||
-          (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-        document.documentElement.classList.add('has-intro');
-      }
-    })();
+    /* Face intro: every visit, refresh included. */
+    document.documentElement.classList.add('has-intro');
   </script>
 </head>
 <body>
