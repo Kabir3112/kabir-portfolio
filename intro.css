@@ -90,3 +90,6 @@
   .has-intro #intro .intro__figure { transform: none; }
   #intro.is-leaving .intro__stage { transform: none; }
 }
+
+.intro__hello { text-align: center; padding: 0 1.2rem; }
+.intro__joke { display: block; margin-top: 0.5rem; font-style: italic; font-size: clamp(1.1rem, 3vw, 1.6rem); line-height: 1.35; opacity: 0.8; }
