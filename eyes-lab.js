@@ -27,9 +27,15 @@
     tile.style.setProperty('--accent', `rgb(${p.color.join(',')})`);
 
     const shot = el('div', 'eye-tile__shot');
-    const img = el('img');
-    img.src = p.preview;
-    img.alt = '';
+    let img;
+    if (p.preview) {
+      img = el('img');
+      img.src = p.preview;
+      img.alt = '';
+    } else {
+      /* Not launched yet: a placeholder where the screenshot will go. */
+      img = el('div', 'eye-tile__soon', p.tag);
+    }
     shot.append(img, el('p', 'eye-tile__blurb', p.blurb));
 
     const title = p.url ? link(el('a', 'eye-tile__title', p.title), p.url) : el('span', 'eye-tile__title', p.title);

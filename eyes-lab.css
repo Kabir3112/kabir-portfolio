@@ -3,14 +3,14 @@
 .eyes-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
-  grid-template-areas: "p1 me p2" "p3 p5 p4";
+  grid-template-areas: "p1 me p2" "p3 me p4" "p5 me p6";
   gap: 2vh 2.4rem;
   align-items: center;
   width: 100%;
   max-width: 68rem;
   margin: 0 auto;
 }
-.eyes-me { grid-area: me; justify-self: center; align-self: end; width: min(100%, 30vh); }
+.eyes-me { grid-area: me; justify-self: center; align-self: center; width: min(100%, 30vh); }
 .eyes-me .avatar-wrapper { width: 100%; }
 .eye-tile {
   position: relative;
@@ -23,7 +23,12 @@
 }
 .eye-tile:hover, .eye-tile:focus-within { scale: 1.09; opacity: 1; border-color: var(--accent); z-index: 2; }
 .eye-tile__shot { position: relative; border-radius: 9px; overflow: hidden; background: #0e0e10; }
-.eye-tile__shot img { display: block; width: 100%; height: 15vh; object-fit: cover; object-position: top; }
+.eye-tile__shot img, .eye-tile__soon { display: block; width: 100%; height: 13vh; object-fit: cover; object-position: top; }
+.eye-tile__soon {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-style: italic; font-size: 1.2rem;
+  color: var(--accent);
+}
 .eye-tile__blurb {
   position: absolute; inset: 0;
   display: flex; align-items: center;

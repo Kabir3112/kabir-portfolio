@@ -57,13 +57,22 @@ const NOW_PROJECTS = [
     color: [214, 132, 112],
   },
   {
+    title: 'Pit Wall',
+    blurb: 'A Formula 1 season replay that shows who could still win the championship after each race, and what every driver needed.',
+    tag: 'Coming soon',
+    url: '',
+    note: 'Coming soon',
+    charm: { shape: 'blade', label: 'Pit Wall', mark: '05' },
+    color: [214, 90, 84],
+  },
+  {
     title: 'This portfolio',
     preview: 'images/previews/portfolio.jpg',
     blurb: 'The site you are on, built hands-on with AI tools. Yes, the eyes are watching your cursor.',
     tag: 'Live',
     url: '',
     note: 'You are looking at it',
-    charm: { shape: 'bar', label: 'Portfolio', mark: '05' },
+    charm: { shape: 'bar', label: 'Portfolio', mark: '06' },
     color: [146, 186, 122],
   },
 ];
