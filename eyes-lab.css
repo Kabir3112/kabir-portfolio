@@ -3,7 +3,7 @@
 .eyes-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
-  grid-template-areas: "p1 me p2" "p3 me p4" "p5 me p6";
+  grid-template-areas: "p1 me p2" "p3 me p4" "p5 p7 p6";
   gap: 2vh 2.4rem;
   align-items: center;
   width: 100%;
@@ -38,7 +38,7 @@
   opacity: 0; transition: opacity 0.3s;
 }
 .eye-tile:hover .eye-tile__blurb, .eye-tile:focus-within .eye-tile__blurb { opacity: 1; }
-.eye-tile__row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; padding: 0.4rem 0.2rem 0; }
+.eye-tile__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; padding: 0.4rem 0.2rem 0; }
 .eye-tile__title { font-family: var(--font-serif); font-size: 1.15rem; line-height: 1.2; color: inherit; text-decoration: none; }
 /* The whole tile opens the project. */
 a.eye-tile__title::after { content: ''; position: absolute; inset: 0; }
