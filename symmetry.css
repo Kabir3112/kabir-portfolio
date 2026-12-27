@@ -1,0 +1,13 @@
+.sym-host { isolation: isolate; }
+.sym-host > .sym-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.play-break {
+  position: relative; z-index: 12; min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 8vh 1rem; background: #111; color: var(--cream); text-align: center;
+  touch-action: pan-y; cursor: crosshair; scroll-snap-align: start; scroll-snap-stop: always;
+}
+.play-head h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2rem, 5vw, 3.4rem); }
+.play-head p { font-size: 0.85rem; opacity: 0.6; }
+.play-tools { display: flex; gap: 0.7rem; }
+.play-tools button { min-height: 44px; padding: 0 1.2rem; font: inherit; font-size: 0.75rem; letter-spacing: 0.08em; color: inherit; background: transparent; border: 1px solid rgba(237, 234, 222, 0.3); border-radius: 99px; cursor: pointer; }
+.play-tools button:hover { border-color: var(--green-light); }

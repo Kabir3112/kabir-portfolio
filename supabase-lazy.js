@@ -51,14 +51,14 @@
   window.sbCache = {
     read: function (name, maxAgeMs) {
       try {
-        var raw = JSON.parse(localStorage.getItem('sbCache.' + name));
+        var raw = JSON.parse(localStorage.getItem('sbCache.v2.' + name));
         if (!raw || (Date.now() - raw.t) > maxAgeMs) return null;
         return raw.d;
       } catch (e) { return null; }
     },
     write: function (name, data) {
       try {
-        localStorage.setItem('sbCache.' + name, JSON.stringify({ t: Date.now(), d: data }));
+        localStorage.setItem('sbCache.v2.' + name, JSON.stringify({ t: Date.now(), d: data }));
       } catch (e) {}
     }
   };

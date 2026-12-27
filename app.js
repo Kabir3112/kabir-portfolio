@@ -63,8 +63,7 @@ const mobileLayout = window.matchMedia(MOBILE_QUERY);
    disorienting, and a section that holds for an extra 20vh on desktop
    feels like a stuck page on mobile. There every panel is a plain block
    in normal document flow. */
-const motionEnabled = () =>
-  !prefersReducedMotion.matches && !mobileLayout.matches;
+const motionEnabled = () => false; /* natural scroll: see natural-scroll.js */
 
 /* Dwell — how far you scroll while a section is pinned.
    Deliberately small. Dwell buys animation room, not content: every extra

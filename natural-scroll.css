@@ -1,0 +1,45 @@
+/* Natural scroll: sections are ordinary blocks, nothing pins or fades out. */
+.panel,
+.story-block > .panel {
+  position: relative;
+  top: auto;
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+  opacity: 1;
+}
+#hero { overflow: hidden; }
+.story-block { height: auto !important; }
+.panel-inner { opacity: 1 !important; transform: none !important; }
+.cards-grid .tl-card { opacity: 1; transform: none; }
+
+/* Waiting to glide in (set by natural-scroll.js). */
+.rv-wait { opacity: 0 !important; }
+.text-reveal-inner { opacity: 1 !important; transform: none !important; }
+
+/* "What I'm building": heading, keychain and every card on one screen. */
+@media (min-width: 900px) and (min-height: 600px) {
+  .now-lab { min-height: 100vh; padding-top: 2.5vh; display: flex; flex-direction: column; justify-content: center; gap: 1.6vh; }
+  .lab-head { margin: 0; text-align: center; }
+  .lab-head .panel-meta { margin-bottom: 0.2rem; }
+  .lab-head__title { font-size: clamp(1.5rem, 4.2vh, 2.6rem); }
+  .lab-head__hint { margin-top: 0.1rem; }
+  .lab-grid { gap: 1.8vh; }
+  .lab-stage { width: auto; height: 40vh; max-width: none; }
+  .lab-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.8rem; }
+  .lab-card { padding: 0.7rem 0.8rem; gap: 0.2rem; }
+  .lab-card__preview { margin: -0.2rem -0.3rem 0.3rem; }
+  .lab-card__preview img { aspect-ratio: auto; height: 11vh; }
+  .lab-card__title { font-size: 1.2rem; }
+  .lab-card__blurb { font-size: 0.74rem; line-height: 1.4; }
+  .lab-card__foot { padding-top: 0.4rem; }
+  .lab-card__address { display: none; }
+  .lab-links { margin-top: 0.3rem; gap: 0.3rem; }
+  .lab-sublink { padding: 0.2rem 0.6rem; font-size: 0.66rem; }
+}
+
+/* One scroll, one section. Sections taller than the screen still scroll inside. */
+@media (min-width: 900px) and (min-height: 600px) {
+  html { scroll-snap-type: y mandatory; }
+  .panel, .now-lab { scroll-snap-align: start; scroll-snap-stop: always; }
+}

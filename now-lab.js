@@ -48,13 +48,22 @@ const NOW_PROJECTS = [
     color: [72, 204, 244],
   },
   {
+    title: 'Converge',
+    preview: 'images/previews/converge.jpg',
+    blurb: 'A tech and AI email newsletter, in pilot. A script picks stories from the newsletters I follow and I edit them. Three web issues so far.',
+    tag: 'Pilot',
+    url: 'https://kabir3112.github.io/interface-demos/converge/',
+    charm: { shape: 'fob', label: 'Converge', mark: '04' },
+    color: [214, 132, 112],
+  },
+  {
     title: 'This portfolio',
     preview: 'images/previews/portfolio.jpg',
     blurb: 'The site you are on, built hands-on with AI tools. Yes, the eyes are watching your cursor.',
     tag: 'Live',
     url: '',
     note: 'You are looking at it',
-    charm: { shape: 'bar', label: 'Portfolio', mark: '04' },
+    charm: { shape: 'bar', label: 'Portfolio', mark: '05' },
     color: [146, 186, 122],
   },
 ];
