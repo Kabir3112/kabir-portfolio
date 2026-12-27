@@ -8,6 +8,21 @@
 }
 .play-head h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2rem, 5vw, 3.4rem); }
 .play-head p { font-size: 0.85rem; opacity: 0.6; }
-.play-tools { display: flex; gap: 0.7rem; }
-.play-tools button { min-height: 44px; padding: 0 1.2rem; font: inherit; font-size: 0.75rem; letter-spacing: 0.08em; color: inherit; background: transparent; border: 1px solid rgba(237, 234, 222, 0.3); border-radius: 99px; cursor: pointer; }
-.play-tools button:hover { border-color: var(--green-light); }
+.play-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem; max-width: 64rem; cursor: default; }
+.play-tools label, .play-tools button { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.85rem; font: inherit; font-size: 0.75rem; letter-spacing: 0.08em; color: inherit; background: rgba(17, 17, 17, 0.7); border: 1px solid rgba(237, 234, 222, 0.3); border-radius: 99px; cursor: pointer; }
+.play-tools select { font: inherit; letter-spacing: normal; color: inherit; background: #111; border: 0; padding: 0.3rem 0; cursor: pointer; }
+.play-palette { flex-basis: 100%; grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6rem; }
+.play-palette input { width: 32px; height: 32px; margin: 0; padding: 0; border: 2px solid transparent; border-radius: 50%; cursor: pointer; }
+.play-palette input[type="radio"] { appearance: none; background: var(--swatch); }
+.play-palette input:checked { border-color: #fff; box-shadow: 0 0 0 2px #111 inset; }
+.play-palette input[type="color"] { background: none; border: 1px dashed rgba(237, 234, 222, 0.6); }
+.play-palette input[type="color"]::-webkit-color-swatch-wrapper { padding: 3px; }
+.play-palette input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 50%; }
+.play-tools input[type="range"] { width: 6rem; accent-color: var(--green-light); }
+.play-tools input[type="checkbox"] { accent-color: var(--green-light); }
+.play-tools label:hover, .play-tools button:hover { border-color: var(--green-light); }
+@media (max-width: 480px) {
+  .play-tools { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .play-tools label, .play-tools button { justify-content: center; padding: 0 0.6rem; }
+  .play-tools input[type="range"] { width: 4.5rem; }
+}
