@@ -1,0 +1,78 @@
+/* Personal Side — F1 and Spotify project cards */
+.pw { margin-top: 1.2rem; }
+
+.pw-shout {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  margin-bottom: 0.6rem;
+}
+.pw-shout span { display: inline-block; animation: pw-point 1.2s ease-in-out infinite; }
+
+.pw-grid { display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem minmax(0, 1fr); gap: 0.8rem; align-items: center; }
+.pw-me .avatar-wrapper { width: 100%; }
+
+/* The tiles are the Now section's .eye-tile (eyes-lab.css), recoloured for cream. */
+.pw .eye-tile { --pw: #e10600; --accent: #c40500; border-color: rgba(20, 24, 28, 0.16); background: rgba(20, 24, 28, 0.05); opacity: 0.9; }
+.pw .pw-tile--music { --pw: #1ed760; --accent: #137a38; }
+.pw .eye-tile:hover, .pw .eye-tile:focus-within { opacity: 1; border-color: var(--accent); }
+.pw .eye-tile__shot { height: 5.2rem; color: #edeade; }
+.pw .eye-tile__blurb { margin: 0; }
+
+.pw-art { position: absolute; left: 0.7rem; right: 0.7rem; top: 1.4rem; bottom: 1.2rem; overflow: hidden; }
+/* F1: a car laps the straight, faster on hover */
+.pw-track {
+  position: absolute; left: 0; right: 0; bottom: 4px; height: 3px;
+  background: repeating-linear-gradient(90deg, var(--pw) 0 10px, #fff 10px 20px);
+  animation: pw-kerb .6s linear infinite;
+}
+.pw-car {
+  position: absolute; bottom: 5px; left: 0;
+  width: 58px; height: 24px;
+  animation: pw-lap 3.2s cubic-bezier(.6, 0, .4, 1) infinite;
+}
+.eye-tile:hover .pw-car { animation-duration: 1.4s; }
+
+/* Spotify: equaliser */
+.pw-eq { display: flex; align-items: flex-end; gap: 4px; }
+.pw-eq i {
+  flex: 1; height: 100%; border-radius: 2px;
+  background: var(--pw);
+  transform-origin: bottom;
+  animation: pw-beat .9s ease-in-out infinite alternate;
+}
+.pw-eq i:nth-child(3n)   { animation-duration: .6s; animation-delay: -.3s; }
+.pw-eq i:nth-child(3n+1) { animation-duration: 1.1s; animation-delay: -.7s; }
+.pw-tile--music:hover .pw-eq i { animation-duration: .35s; }
+
+/* Entrance */
+.pw-wait .eye-tile, .pw-wait .pw-shout, .pw-wait .pw-me { translate: 0 22px; visibility: hidden; }
+.pw-wait.pw-in .eye-tile, .pw-wait.pw-in .pw-shout, .pw-wait.pw-in .pw-me { translate: 0 0; visibility: visible; }
+.pw-wait .pw-shout, .pw-wait .pw-me { transition: translate .6s cubic-bezier(.34, 1.56, .64, 1); }
+.pw-wait .eye-tile { transition: translate .6s cubic-bezier(.34, 1.56, .64, 1) .15s, scale .35s var(--ease), opacity .3s, border-color .3s; }
+
+/* The card being pointed at in the Now section */
+.pw-spot { animation: pw-spot .85s ease-in-out 3; }
+
+@keyframes pw-point { 50% { transform: translateY(5px); } }
+@keyframes pw-kerb  { to { background-position: -20px 0; } }
+@keyframes pw-lap {
+  from { left: -62px; }
+  to   { left: 100%; }
+}
+@keyframes pw-beat  { from { transform: scaleY(.18); } to { transform: scaleY(1); } }
+@keyframes pw-spot  { 50% { box-shadow: 0 0 0 4px var(--accent), 0 0 34px var(--accent); } }
+
+@media (max-width: 767px), (max-height: 700px) {
+  .pw { margin-top: 0.8rem; }
+  .pw-shout { font-size: 1.1rem; margin-bottom: 0.4rem; }
+  .pw-grid { grid-template-columns: minmax(0, 1fr) 3.5rem minmax(0, 1fr); gap: 0.4rem; }
+  .pw .eye-tile__shot { height: 4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw *, .pw-spot { animation: none !important; }
+  .pw-car { left: 30%; }
+  .pw-wait .eye-tile, .pw-wait .pw-shout, .pw-wait .pw-me { translate: 0 0; visibility: visible; transition: none; }
+  .pw-spot { outline: 3px solid var(--accent); }
+}

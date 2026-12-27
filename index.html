@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="contact-keys.css" />
   <link rel="stylesheet" href="symmetry.css" />
   <link rel="stylesheet" href="intro.css" />
+  <link rel="stylesheet" href="personal-work.css" />
 
   <!-- Prevent browser scroll restoration on reload -->
   <script>
@@ -426,6 +427,43 @@
               <li>⚡ But also enjoy small spontaneous moments. Keeps life interesting</li>
             </ul>
           </div>
+          <div class="pw" id="personalWork">
+            <p class="pw-shout">Look what I&rsquo;ve built <span aria-hidden="true">&darr;</span></p>
+            <div class="pw-grid">
+              <div class="eye-tile">
+                <div class="eye-tile__shot">
+                  <span class="pw-art" aria-hidden="true">
+                    <span class="pw-track"></span>
+                    <svg class="pw-car" viewBox="0 0 58 24">
+                      <path d="M2 8h7v6h8l8-7h8l4 6 17 3v3H5l-3-3z" fill="#e10600"/>
+                      <circle cx="13" cy="18" r="5.5" fill="#fff"/><circle cx="13" cy="18" r="2.5" fill="#14181c"/>
+                      <circle cx="44" cy="18" r="5.5" fill="#fff"/><circle cx="44" cy="18" r="2.5" fill="#14181c"/>
+                    </svg>
+                  </span>
+                  <p class="eye-tile__blurb">F1 title scenarios and season dashboard.</p>
+                </div>
+                <div class="eye-tile__row">
+                  <a class="eye-tile__title" href="#kings" data-project="Pit Wall">Pit Wall</a>
+                  <span class="eye-tile__tag">Coming soon</span>
+                </div>
+              </div>
+              <div class="pw-me"><div class="avatar-wrapper">
+                <img class="avatar-face" src="Avatar/face.webp" alt="" draggable="false">
+                <img class="eyeball eye-left" src="Avatar/eyeball.webp" alt="" draggable="false">
+                <img class="eyeball eye-right" src="Avatar/eyeball.webp" alt="" draggable="false">
+              </div></div>
+              <div class="eye-tile pw-tile--music">
+                <div class="eye-tile__shot">
+                  <span class="pw-art pw-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <p class="eye-tile__blurb">Spotify listening history as a story you play.</p>
+                </div>
+                <div class="eye-tile__row">
+                  <a class="eye-tile__title" href="#kings" data-project="Soundprint">Soundprint</a>
+                  <span class="eye-tile__tag">Beta</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -596,6 +634,7 @@
   <script defer src="contact-keys.js"></script>
   <script defer src="symmetry.js"></script>
   <script defer src="intro.js"></script>
+  <script defer src="personal-work.js"></script>
   <script defer src="cursor-trail.js"></script>
   <script defer src="app.js"></script>
 </body>
