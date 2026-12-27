@@ -39,13 +39,22 @@ const NOW_PROJECTS = [
     color: [226, 184, 92],
   },
   {
+    title: 'Drift',
+    preview: 'images/previews/drift.jpg',
+    blurb: 'A gravity-flipping arcade game built in Godot. Tap, or press Space on a keyboard, to flip and dodge the obstacles.',
+    tag: 'Live',
+    url: 'https://kabir3112.github.io/interface-demos/drift/',
+    charm: { shape: 'blade', label: 'Drift', mark: '03' },
+    color: [72, 204, 244],
+  },
+  {
     title: 'This portfolio',
     preview: 'images/previews/portfolio.jpg',
     blurb: 'The site you are on, built hands-on with AI tools. Yes, the eyes are watching your cursor.',
     tag: 'Live',
     url: '',
     note: 'You are looking at it',
-    charm: { shape: 'bar', label: 'Portfolio', mark: '03' },
+    charm: { shape: 'bar', label: 'Portfolio', mark: '04' },
     color: [146, 186, 122],
   },
 ];
