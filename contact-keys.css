@@ -22,6 +22,26 @@
 .contact-eyes { width: clamp(140px, 18vw, 210px); }
 .contact-eyes .avatar-wrapper { width: 100%; }
 
+/* Opened by any email link (see contact-keys.js). */
+.mailmenu {
+  position: fixed; z-index: 1000;
+  display: flex; flex-direction: column; gap: 0.5rem;
+  width: max-content; max-width: calc(100vw - 16px);
+  padding: 0.9rem;
+  background: var(--cream); color: var(--dark);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  font-size: 0.85rem;
+}
+.mailmenu__address { user-select: all; overflow-wrap: anywhere; text-align: center; font-weight: 500; }
+.mailmenu button, .mailmenu a {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--dark); border-radius: 6px;
+  background: var(--dark); color: var(--cream);
+  font: inherit; text-align: center; text-decoration: none; cursor: pointer;
+}
+.mailmenu a { background: transparent; color: var(--dark); }
+
 /* Speech bubble sits beside the avatar, its tail pointing at him. */
 .contact-avatar-col { display: grid; grid-template-columns: minmax(0, 10rem) auto; justify-content: center; align-content: start; align-items: center; column-gap: 0.6rem; }
 .contact-avatar-col .contact-bubble { align-self: center; max-width: none; font-size: 0.95rem; padding: 0.75rem 0.9rem; border-radius: 18px 18px 4px 18px; }

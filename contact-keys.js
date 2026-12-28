@@ -36,6 +36,81 @@
   direct.before(rack);
 })();
 
+/* A bare mailto: link does nothing on a computer with no mail app, so
+   every email link offers copying the address or writing in Gmail. */
+(function () {
+  'use strict';
+  let menu, opener;
+
+  const close = () => {
+    if (!menu) return;
+    menu.remove();
+    menu = null;
+  };
+
+  async function copy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {
+      /* Older and in-app browsers: copy from a throwaway field. */
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.style.cssText = 'position:fixed;opacity:0';
+      menu.append(field);
+      field.select();
+      const done = document.execCommand('copy');
+      field.remove();
+      return done;
+    }
+  }
+
+  function open(link) {
+    const email = decodeURIComponent(link.href.slice('mailto:'.length).split('?')[0]);
+    opener = link;
+    menu = document.createElement('div');
+    menu.className = 'mailmenu';
+    menu.setAttribute('role', 'dialog');
+    menu.setAttribute('aria-label', 'Email options');
+    menu.innerHTML = '<p class="mailmenu__address"></p>' +
+      '<button type="button">Copy address</button>' +
+      '<a target="_blank" rel="noopener noreferrer">Open in Gmail</a>';
+    const [address, button, gmail] = menu.children;
+    address.textContent = email;
+    gmail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(email);
+    gmail.addEventListener('click', () => setTimeout(close));
+    button.addEventListener('click', async () => {
+      /* The address stays selectable above if the browser refuses. */
+      button.textContent = await copy(email) ? 'Copied ✓' : 'Select it above to copy';
+    });
+    document.body.append(menu);
+
+    /* Above the link, or below it when there is no room. */
+    const at = link.getBoundingClientRect();
+    const left = at.left + at.width / 2 - menu.offsetWidth / 2;
+    const top = at.top - menu.offsetHeight - 8;
+    menu.style.left = `${Math.max(8, Math.min(left, document.documentElement.clientWidth - menu.offsetWidth - 8))}px`;
+    menu.style.top = `${top >= 8 ? top : at.bottom + 8}px`;
+    button.focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', e => {
+    if (menu && menu.contains(e.target)) return;
+    const link = e.target.closest('a[href^="mailto:"]');
+    const again = menu && link === opener;
+    close();
+    if (!link || again || e.defaultPrevented) return;
+    e.preventDefault();
+    open(link);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !menu) return;
+    close();
+    opener.focus({ preventScroll: true });
+  });
+  window.addEventListener('scroll', close, { passive: true });
+})();
+
 /* The Contact avatar gets the same moving eyes as the hero. */
 (function () {
   'use strict';
