@@ -1,28 +1,47 @@
 .sym-host { isolation: isolate; }
-.sym-host > .sym-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.sym-canvas { position: absolute; max-width: none; z-index: -1; pointer-events: none; }
 .play-break {
-  position: relative; z-index: 12; min-height: 100vh;
-  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  position: relative; z-index: 12; min-height: 100vh; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5vh;
   padding: 8vh 1rem; background: #111; color: var(--cream); text-align: center;
   touch-action: pan-y; cursor: crosshair; scroll-snap-align: start; scroll-snap-stop: always;
 }
 .play-head h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2rem, 5vw, 3.4rem); }
 .play-head p { font-size: 0.85rem; opacity: 0.6; }
-.play-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem; max-width: 64rem; cursor: default; }
-.play-tools label, .play-tools button { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.85rem; font: inherit; font-size: 0.75rem; letter-spacing: 0.08em; color: inherit; background: rgba(17, 17, 17, 0.7); border: 1px solid rgba(237, 234, 222, 0.3); border-radius: 99px; cursor: pointer; }
-.play-tools select { font: inherit; letter-spacing: normal; color: inherit; background: #111; border: 0; padding: 0.3rem 0; cursor: pointer; }
-.play-palette { flex-basis: 100%; grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6rem; }
-.play-palette input { width: 32px; height: 32px; margin: 0; padding: 0; border: 2px solid transparent; border-radius: 50%; cursor: pointer; }
-.play-palette input[type="radio"] { appearance: none; background: var(--swatch); }
-.play-palette input:checked { border-color: #fff; box-shadow: 0 0 0 2px #111 inset; }
-.play-palette input[type="color"] { background: none; border: 1px dashed rgba(237, 234, 222, 0.6); }
-.play-palette input[type="color"]::-webkit-color-swatch-wrapper { padding: 3px; }
-.play-palette input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 50%; }
-.play-tools input[type="range"] { width: 6rem; accent-color: var(--green-light); }
-.play-tools input[type="checkbox"] { accent-color: var(--green-light); }
-.play-tools label:hover, .play-tools button:hover { border-color: var(--green-light); }
-@media (max-width: 480px) {
-  .play-tools { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
-  .play-tools label, .play-tools button { justify-content: center; padding: 0 0.6rem; }
-  .play-tools input[type="range"] { width: 4.5rem; }
+
+/* Sneak peek of /play/: a fan of small canvases, also used on its project tile. */
+.light-fan { --card: clamp(9.5rem, 34vh, 19rem); display: flex; justify-content: center; }
+.light-card {
+  position: relative; flex: none; width: var(--card); aspect-ratio: 4 / 5; overflow: hidden;
+  border-radius: 14px; border: 1px solid rgba(237, 234, 222, 0.25); box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.5);
+  transition: translate 0.5s var(--ease), rotate 0.5s var(--ease);
 }
+.light-card:nth-child(1) { rotate: -7deg; translate: 8% 4%; }
+.light-card:nth-child(2) { z-index: 1; }
+.light-card:nth-child(3) { rotate: 7deg; translate: -8% 4%; }
+.play-peek .light-card:hover { z-index: 2; translate: 0 -2%; rotate: 0deg; }
+/* Paint is deepened on light backgrounds so pale colours still show (see play.js). */
+.light-card:nth-child(3) .sym-canvas, .is-light .play-sheets { filter: brightness(0.6); }
+.play-peek { padding: 6vh 1rem; gap: 4vh; }
+.play-peek p { text-wrap: balance; }
+.peek-foot { position: relative; z-index: 3; }
+.peek-foot p { max-width: 30rem; margin-top: 1rem; font-size: 0.85rem; opacity: 0.75; }
+.peek-open {
+  display: inline-flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0 1.6rem;
+  font-size: 0.95rem; font-weight: 500; color: var(--dark); background: var(--cream); border-radius: 99px;
+  transition: background 0.3s;
+}
+.peek-open:hover { background: #fff; }
+.peek-open span { transition: translate 0.3s var(--ease); }
+.peek-open:hover span { translate: 4px 0; }
+.peek-open:focus-visible { outline: 2px solid var(--green-light); outline-offset: 4px; }
+@media (max-width: 600px) {
+  .light-fan { --card: min(44vw, 34vh); }
+  .light-card:nth-child(1) { margin-right: -18vw; }
+  .light-card:nth-child(3) { margin-left: -18vw; }
+}
+
+.eye-tile--light .light-fan { --card: 11vh; height: 13vh; align-items: center; background: #111; }
+.eye-tile--light .light-card { border-radius: 7px; box-shadow: none; margin: 0; }
+/* The words sit below the cards here, so the painting stays in view. */
+.eye-tile--light .eye-tile__blurb { inset: auto 0 0; z-index: 2; padding: 0.35rem 0.6rem; }

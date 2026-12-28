@@ -75,13 +75,22 @@ const NOW_PROJECTS = [
     color: [255, 150, 200],
   },
   {
+    title: 'Paint with light',
+    preview: 'images/previews/paint-with-light.jpg',
+    blurb: 'Paint mirrored patterns of light, build them up in layers, and save the picture.',
+    tag: 'Live',
+    url: 'https://kabirmehtaresume.netlify.app/play/',
+    charm: { shape: 'blade', label: 'Light', mark: '07' },
+    color: [190, 160, 240],
+  },
+  {
     title: 'This portfolio',
     preview: 'images/previews/portfolio.jpg',
     blurb: 'The site you are on, built hands-on with AI tools. Yes, the eyes are watching your cursor.',
     tag: 'Live',
     url: '',
     note: 'You are looking at it',
-    charm: { shape: 'bar', label: 'Portfolio', mark: '07' },
+    charm: { shape: 'bar', label: 'Portfolio', mark: '08' },
     color: [146, 186, 122],
   },
 ];

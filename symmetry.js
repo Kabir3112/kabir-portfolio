@@ -1,8 +1,9 @@
-/* Mirrored light painting that follows the pointer (Home, Contact, Play). */
+/* Mirrored light painting that follows the pointer (Home, Contact, Now), and the sneak
+   peek of the full app at /play/, which shares this engine (see play/play.js). */
 (function () {
   'use strict';
-  const PLAY = true;                 /* false removes the Play screen */
-  /* Play screen choices; the first entry of each is the default. */
+  const PLAY = true;                 /* false removes the sneak peek */
+  /* Brush choices; the first entry of each is the default. */
   const STYLES = { threads: 'Silk threads', neon: 'Neon glow', ribbon: 'Ribbon', ink: 'Calligraphy', dots: 'Dots', stardust: 'Stardust',
     stars: 'Twinkle stars', bubbles: 'Bubbles', petals: 'Petals', confetti: 'Confetti', web: 'Web', lightning: 'Lightning' };
   const FOLDS = [6, 2, 3, 4, 5, 8, 10, 12, 16, 24];
@@ -11,37 +12,82 @@
   const LIFE = 2500;                 /* ms a trail stays before it is gone */
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Draws on a canvas behind `host`; returns its settings and a clear(). */
-  function paint(host, keep) {
-    let trail = [];
-    const canvas = document.createElement('canvas');
-    canvas.className = 'sym-canvas';
-    canvas.setAttribute('aria-hidden', 'true');
+  const MAX_PIXELS = 6e6;            /* per canvas, to keep phones and 4K screens happy */
+  const DEMO = 4500;                 /* ms the sneak peek takes to draw itself */
+  const SKIP = '.play-tools, a, button';
+
+  /* Copies one painting onto another, centre to centre. */
+  function blit(from, to) {
+    const g = to.getContext('2d'), k = to.box.scale / from.box.scale;
+    const fw = from.width * k, fh = from.height * k;
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.drawImage(from, (to.width - fw) / 2, (to.height - fh) / 2, fw, fh);
+    g.restore();
+  }
+  function copyOf(canvas) {
+    const copy = document.createElement('canvas');
+    copy.width = canvas.width; copy.height = canvas.height;
+    copy.box = { ...canvas.box };
+    blit(canvas, copy);
+    return copy;
+  }
+  function wipe(canvas) {
+    const g = canvas.getContext('2d');
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, canvas.width, canvas.height);
+    g.restore();
+  }
+
+  /* Draws on a canvas behind `host`. `keep` leaves the paint in place;
+     `app` is the full app, which adds layers through sheet() and use(). */
+  function paint(host, keep, app) {
+    let trail = [], ctx = null, fresh = true, blocked = false;
+    const sheets = new Set();
     host.classList.add('sym-host');
-    host.prepend(canvas);
-    const ctx = canvas.getContext('2d');
     const brush = { x: 0, y: 0 };
     const threads = [0.02, 0.035, 0.055].map(k => ({ k, x: 0, y: 0, vx: 0, vy: 0 }));
     const set = { style: 'threads', folds: FOLDS[0], colour: 'sage', size: 1, mirror: true };
     let w = 0, h = 0, until = 0, running = false;
 
-    function size() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      /* Resizing wipes a canvas, so a kept painting is copied across. */
-      let old = null;
-      if (keep && canvas.width && canvas.height) {
-        old = document.createElement('canvas');
-        old.width = canvas.width; old.height = canvas.height;
-        old.getContext('2d').drawImage(canvas, 0, 0);
+    /* A kept painting only ever grows, about its centre, so turning a phone
+       or shrinking the window never crops or blurs it. */
+    function fit(canvas) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2), old = canvas.box;
+      if (!old || !keep || w > old.w || h > old.h) {
+        const copy = keep && old && old.w && old.h ? copyOf(canvas) : null;
+        const bw = keep && old ? Math.max(w, old.w) : w, bh = keep && old ? Math.max(h, old.h) : h;
+        const scale = Math.min(dpr, Math.sqrt(MAX_PIXELS / Math.max(bw * bh, 1)));
+        canvas.width = Math.ceil(bw * scale / 2) * 2;
+        canvas.height = Math.ceil(bh * scale / 2) * 2;
+        canvas.box = { w: canvas.width / scale, h: canvas.height / scale, scale };
+        if (copy) blit(copy, canvas);
       }
-      const oldW = w, oldH = h;
+      const { w: bw, h: bh, scale } = canvas.box;
+      Object.assign(canvas.style, { width: bw + 'px', height: bh + 'px', left: (w - bw) / 2 + 'px', top: (h - bh) / 2 + 'px' });
+      canvas.getContext('2d').setTransform(scale, 0, 0, scale, (canvas.width - w * scale) / 2, (canvas.height - h * scale) / 2);
+    }
+    function sheet() {
+      const canvas = document.createElement('canvas');
+      canvas.className = 'sym-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      sheets.add(canvas);
+      fit(canvas);
+      return canvas;
+    }
+    function use(canvas) { until = 0; fresh = true; ctx = canvas.getContext('2d'); }
+    function size() {
       w = host.clientWidth; h = host.clientHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (old) ctx.drawImage(old, (w - oldW) / 2, (h - oldH) / 2, oldW, oldH);
+      sheets.forEach(fit);
     }
     new ResizeObserver(size).observe(host);
     size();
+    if (!app) {
+      const canvas = sheet();
+      host.prepend(canvas);
+      use(canvas);
+    }
 
     function colour(at, alpha) {
       if (set.colour[0] === '#') {      /* picked from the custom swatch */
@@ -154,22 +200,24 @@
       }
     }
 
+    function advance(now) {
+      const cx = w / 2, cy = h / 2;
+      return { at: now, lines: threads.map(t => {
+        const x1 = t.x - cx, y1 = t.y - cy;
+        t.vx = (t.vx + (brush.x - t.x) * t.k) * 0.84;
+        t.vy = (t.vy + (brush.y - t.y) * t.k) * 0.84;
+        t.x += t.vx; t.y += t.vy;
+        return [x1, y1, t.x - cx, t.y - cy];
+      }) };
+    }
+
     function frame(now) {
       /* The brush stops shortly after the pointer does. */
       const moving = now < until;
-      let step = null;
-      if (moving) {
-        const cx = w / 2, cy = h / 2;
-        step = { at: now, lines: threads.map(t => {
-          const x1 = t.x - cx, y1 = t.y - cy;
-          t.vx = (t.vx + (brush.x - t.x) * t.k) * 0.84;
-          t.vy = (t.vy + (brush.y - t.y) * t.k) * 0.84;
-          t.x += t.vx; t.y += t.vy;
-          return [x1, y1, t.x - cx, t.y - cy];
-        }) };
-      }
-      if (keep) {                       /* the Play screen keeps its art */
-        if (step) stroke(step, 0.22);
+      const step = moving ? advance(now) : null;
+      if (keep) {
+        if (step && fresh) { fresh = false; blocked = !!api.begin && api.begin() === false; }
+        if (step && !blocked) stroke(step, 0.22);
       } else {
         if (step) trail.push(step);
         trail = trail.filter(p => now - p.at < LIFE);
@@ -177,78 +225,121 @@
         trail.forEach(p => stroke(p, 0.3 * (1 - (now - p.at) / LIFE)));
       }
       if (moving || trail.length) requestAnimationFrame(frame);
-      else running = false;
+      else {
+        running = false; fresh = true;
+        if (keep && !blocked && api.end) api.end();
+      }
     }
 
+    function lift(x, y) { fresh = true; threads.forEach(t => { t.x = x; t.y = y; t.vx = t.vy = 0; }); }
     function to(x, y) {
-      if (calm) return;
-      if (!running) threads.forEach(t => { t.x = x; t.y = y; t.vx = t.vy = 0; });
+      if (calm && !app) return;
+      if (!running) lift(x, y);
       brush.x = x; brush.y = y;
       until = performance.now() + 500;
       if (!running) { running = true; requestAnimationFrame(frame); }
     }
-    host.addEventListener('pointermove', e => {
-      if (e.target.closest('.play-tools')) { until = 0; return; }
+    /* Measured from the centre, which holds for the tilted cards too. */
+    const spot = e => {
       const r = host.getBoundingClientRect();
-      to(e.clientX - r.left, e.clientY - r.top);
+      return [w / 2 + e.clientX - r.left - r.width / 2, h / 2 + e.clientY - r.top - r.height / 2];
+    };
+    host.addEventListener('pointermove', e => {
+      if (e.target.closest(SKIP)) { until = 0; return; }
+      if (!e.isPrimary || ((api.hold || calm) && !e.buttons)) return;
+      demoing = 0;
+      to(...spot(e));
+    });
+    if (app) host.addEventListener('pointerdown', e => {
+      if (e.target.closest(SKIP) || !e.isPrimary || e.button) return;
+      lift(...spot(e));                /* each press starts its own stroke */
+      to(...spot(e));
     });
 
-    return {
-      set,
-      clear() { ctx.clearRect(0, 0, w, h); },
-      /* Downloads the painting on the screen's own dark background. */
-      save() {
-        const out = document.createElement('canvas');
-        out.width = canvas.width; out.height = canvas.height;
-        const o = out.getContext('2d');
-        o.fillStyle = getComputedStyle(host).backgroundColor;
-        o.fillRect(0, 0, out.width, out.height);
-        o.drawImage(canvas, 0, 0);
-        const link = document.createElement('a');
-        link.download = 'paint-with-light.png';
-        link.href = out.toDataURL('image/png');
-        link.click();
-      },
-    };
+    /* Draws a pattern by itself, then rests. Shown finished if motion is off. */
+    let demoing = 0;
+    function demo(petals) {
+      const run = ++demos, start = performance.now();
+      const at = t => {
+        const turn = t * 4 * Math.PI, r = Math.min(w, h) * (0.14 + 0.32 * Math.abs(Math.sin(turn * petals)));
+        return [w / 2 + r * Math.cos(turn), h / 2 + r * Math.sin(turn)];
+      };
+      wipe(ctx.canvas);
+      if (calm) {
+        lift(...at(0));
+        for (let i = 0; i < 270; i++) { [brush.x, brush.y] = at(i / 270); stroke(advance(i * 16), 0.22); }
+        return;
+      }
+      demoing = run;
+      (function next(now) {
+        const t = (now - start) / DEMO;
+        if (demoing !== run) return;
+        if (t >= 1) { demoing = 0; until = 0; return; }
+        to(...at(Math.max(t, 0)));
+        requestAnimationFrame(next);
+      })(start);
+    }
+
+    const api = { set, sheet, use, demo, stop() { until = 0; fresh = true; }, busy: () => demoing > 0, drop: c => sheets.delete(c), keep: c => { sheets.add(c); fit(c); } };
+    return api;
   }
+  let demos = 0;
+
+  window.PaintLight = { paint, blit, copyOf, wipe, calm, STYLES, FOLDS, COLOURS, HUES };
 
   ['hero', 'contact', 'nowLab'].forEach(id => {
     const host = document.getElementById(id);
     if (host) paint(host);
   });
 
+  /* Three small canvases that draw themselves once, then can be painted on. */
+  const CARDS = [
+    { petals: 1.5, back: '#12203a', set: { style: 'neon', folds: 8, colour: 'ocean' } },
+    { petals: 2.5, back: '#111111', set: { style: 'threads', folds: 6, colour: 'rainbow' } },
+    { petals: 1.25, back: '#edeade', set: { style: 'petals', folds: 5, colour: 'rose' } },
+  ];
+  function fan(size) {
+    const box = document.createElement('div');
+    box.className = 'light-fan';
+    box.setAttribute('aria-hidden', 'true');
+    const arts = CARDS.map(card => {
+      const el = document.createElement('div');
+      el.className = 'light-card';
+      el.style.background = card.back;
+      box.append(el);
+      return { el, card };
+    });
+    function play() { arts.forEach(a => { if (!a.art.busy()) a.art.demo(a.card.petals); }); }
+    /* Set up when first reached, so the cards have their final size. */
+    new IntersectionObserver((entries, watch) => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      watch.disconnect();
+      arts.forEach(a => { a.art = paint(a.el, true); Object.assign(a.art.set, a.card.set, { size }); });
+      box.play = play;
+      play();
+    }, { threshold: 0.6 }).observe(box);
+    return box;
+  }
+
+  /* The project tile shows the same cards, and redraws them when pointed at. */
+  const tileLink = PLAY && document.querySelector('.eyes-grid a.eye-tile__title[href$="/play/"]');
+  if (tileLink) {
+    const tile = tileLink.closest('.eye-tile'), cards = fan(0.5);
+    tileLink.href = 'play/';
+    tile.classList.add('eye-tile--light');
+    tile.querySelector('.eye-tile__shot img').replaceWith(cards);
+    if (!calm) ['pointerenter', 'focusin'].forEach(on => tile.addEventListener(on, () => cards.play && cards.play()));
+  }
+
   const news = document.getElementById('newsletter-section');
   if (!PLAY || !news) return;
-  const play = document.createElement('section');
-  play.className = 'play-break';
-  const options = list => list.map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
-  const menu = (name, label, list) => `<label>${label}<select name="${name}">${options(list)}</select></label>`;
-  const swatch = ([value, label]) => `<input type="radio" name="colour" value="${value}" title="${label}" aria-label="${label}"` +
-    `${value === 'sage' ? ' checked' : ''} style="--swatch:${value === 'rainbow' ? 'conic-gradient(red,gold,lime,aqua,blue,magenta,red)' : `hsl(${HUES[value][0]},${HUES[value][1]}%,${HUES[value][2]}%)`}">`;
-  play.innerHTML = '<div class="play-head"><h2>Paint with light</h2>' +
-    '<p>Move your pointer, or swipe sideways.</p></div>' +
-    '<div class="play-tools">' +
-    '<div class="play-palette" role="group" aria-label="Colour">' + Object.entries(COLOURS).map(swatch).join('') +
-    '<input type="color" name="custom" value="#7cf2c4" title="Pick your own" aria-label="Pick your own colour"></div>' +
-    menu('style', 'Style', Object.entries(STYLES)) +
-    menu('folds', 'Symmetry', FOLDS.slice().sort((a, b) => a - b).map(n => [n, '×' + n])) +
-    '<label>Brush<input type="range" name="size" min="0.5" max="3" step="0.25" value="1"></label>' +
-    '<label class="play-check"><input type="checkbox" name="mirror" checked>Mirror</label>' +
-    '<button type="button" data-act="save">Save image</button>' +
-    '<button type="button" data-act="clear">Clear</button></div>';
-  (news.closest('.story-block') || news).before(play);
-  const art = paint(play, true);
-  play.querySelector('[name="folds"]').value = art.set.folds;
-  /* Changes apply to new strokes, so styles and colours can be layered. */
-  play.querySelector('.play-tools').addEventListener('input', e => {
-    const { name, value, checked } = e.target;
-    if (name === 'mirror') art.set.mirror = checked;
-    else if (name === 'custom') {
-      art.set.colour = value;
-      play.querySelectorAll('[name="colour"]').forEach(r => { r.checked = false; });
-    }
-    else art.set[name] = name === 'folds' || name === 'size' ? Number(value) : value;
-  });
-  play.querySelector('[data-act="save"]').addEventListener('click', art.save);
-  play.querySelector('[data-act="clear"]').addEventListener('click', art.clear);
+  const peek = document.createElement('section');
+  peek.className = 'play-break play-peek';
+  peek.innerHTML = '<div class="play-head"><h2>Paint with light</h2>' +
+    `<p>${calm ? 'A small taste of my drawing app.' : 'A small taste of my drawing app. Go on, paint on a card.'}</p></div>` +
+    '<div class="peek-foot"><a class="peek-open" href="play/">Open Paint with light <span aria-hidden="true">&rarr;</span></a>' +
+    '<p>Inside: more brush styles, symmetry, layers, background colours and saving your picture.</p></div>';
+  peek.querySelector('.play-head').after(fan(0.8));
+  (news.closest('.story-block') || news).before(peek);
+  paint(peek);
 })();

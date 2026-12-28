@@ -3,14 +3,14 @@
 .eyes-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
-  grid-template-areas: "p1 me p2" "p3 me p4" "p5 p7 p6";
+  grid-template-areas: "p1 me p2" "p3 p7 p4" "p5 p8 p6";
   gap: 2vh 2.4rem;
   align-items: center;
   width: 100%;
   max-width: 68rem;
   margin: 0 auto;
 }
-.eyes-me { grid-area: me; justify-self: center; align-self: center; width: min(100%, 30vh); }
+.eyes-me { grid-area: me; justify-self: center; align-self: center; width: min(100%, 22vh); }
 .eyes-me .avatar-wrapper { width: 100%; }
 .eye-tile {
   position: relative;
