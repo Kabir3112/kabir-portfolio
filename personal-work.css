@@ -18,20 +18,9 @@
 .pw .eye-tile:hover, .pw .eye-tile:focus-within { opacity: 1; border-color: var(--accent); }
 .pw .eye-tile__shot { height: 5.2rem; color: #edeade; }
 .pw .eye-tile__blurb { margin: 0; }
+.pw .eye-tile__shot img { height: 100%; object-position: center; }
 
 .pw-art { position: absolute; left: 0.7rem; right: 0.7rem; top: 1.4rem; bottom: 1.2rem; overflow: hidden; }
-/* F1: a car laps the straight, faster on hover */
-.pw-track {
-  position: absolute; left: 0; right: 0; bottom: 4px; height: 3px;
-  background: repeating-linear-gradient(90deg, var(--pw) 0 10px, #fff 10px 20px);
-  animation: pw-kerb .6s linear infinite;
-}
-.pw-car {
-  position: absolute; bottom: 5px; left: 0;
-  width: 58px; height: 24px;
-  animation: pw-lap 3.2s cubic-bezier(.6, 0, .4, 1) infinite;
-}
-.eye-tile:hover .pw-car { animation-duration: 1.4s; }
 
 /* Spotify: equaliser */
 .pw-eq { display: flex; align-items: flex-end; gap: 4px; }
@@ -55,11 +44,6 @@
 .pw-spot { animation: pw-spot .85s ease-in-out 3; }
 
 @keyframes pw-point { 50% { transform: translateY(5px); } }
-@keyframes pw-kerb  { to { background-position: -20px 0; } }
-@keyframes pw-lap {
-  from { left: -62px; }
-  to   { left: 100%; }
-}
 @keyframes pw-beat  { from { transform: scaleY(.18); } to { transform: scaleY(1); } }
 @keyframes pw-spot  { 50% { box-shadow: 0 0 0 4px var(--accent), 0 0 34px var(--accent); } }
 
@@ -72,7 +56,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pw *, .pw-spot { animation: none !important; }
-  .pw-car { left: 30%; }
   .pw-wait .eye-tile, .pw-wait .pw-shout, .pw-wait .pw-me { translate: 0 0; visibility: visible; transition: none; }
   .pw-spot { outline: 3px solid var(--accent); }
 }

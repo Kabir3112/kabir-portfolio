@@ -58,10 +58,10 @@ const NOW_PROJECTS = [
   },
   {
     title: 'Pit Wall',
+    preview: 'images/previews/pit-wall.jpg',
     blurb: 'A Formula 1 season replay that shows who could still win the championship after each race, and what every driver needed.',
-    tag: 'Coming soon',
-    url: '',
-    note: 'Coming soon',
+    tag: 'Live',
+    url: 'https://kabir3112.github.io/pit-wall/',
     charm: { shape: 'blade', label: 'Pit Wall', mark: '05' },
     color: [214, 90, 84],
   },
