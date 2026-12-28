@@ -39,14 +39,18 @@
     shot.append(img, el('p', 'eye-tile__blurb', p.blurb));
 
     const title = p.url ? link(el('a', 'eye-tile__title', p.title), p.url) : el('span', 'eye-tile__title', p.title);
-    if (!p.url) tile.tabIndex = 0;
     const row = el('div', 'eye-tile__row');
     row.append(title, el('span', 'eye-tile__tag', p.tag));
     tile.append(shot, row);
 
-    if (p.links) {
+    if (p.brief || p.links) {
       const extra = el('div', 'eye-tile__links');
-      p.links.forEach(l => extra.append(link(el('a', '', l.label + ' ↗'), l.url)));
+      if (p.brief) {
+        const brief = link(el('a', 'eye-tile__brief', 'Take the walkthrough'), p.brief);
+        brief.setAttribute('aria-label', 'Take the walkthrough: ' + p.title);
+        extra.append(brief);
+      }
+      (p.links || []).forEach(l => extra.append(link(el('a', '', l.label + ' ↗'), l.url)));
       tile.append(extra);
     }
 
@@ -61,6 +65,7 @@
     grid.append(tile);
   });
 
-  lab.querySelector('.lab-head__hint').textContent = 'Point at a project. I am watching.';
+  lab.querySelector('.lab-head__hint').textContent = matchMedia('(hover: none)').matches
+    ? 'Tap a project. I am watching.' : 'Point at a project. I am watching.';
   lab.querySelector('.lab-grid').after(grid);
 })();

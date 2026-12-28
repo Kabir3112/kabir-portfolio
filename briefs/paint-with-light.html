@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paint with light walkthrough | Kabir Mehta</title>
+  <meta name="description" content="A walkthrough of Paint with light, a browser app for painting mirrored patterns in layers.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="brief.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the walkthrough</a>
+<nav class="bar" aria-label="Site"><a href="../">&larr; Kabir Mehta</a><button type="button" id="print">Print or save as PDF</button></nav>
+<div class="page">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#story">The story</a></li><li><a href="#use">How to use it</a></li><li><a href="#features">What it does</a></li><li><a href="#hood">Under the hood</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#measure">Measuring it</a></li><li><a href="#limits">Limits and next</a></li></ol></nav>
+<main id="main" tabindex="-1">
+<header>
+  <p class="kicker">Product walkthrough · Live</p>
+  <h1>Paint with light</h1>
+  <p class="lede">Wave your mouse about. Get a masterpiece. Take the credit.</p>
+  <p class="links"><a class="btn" href="https://kabir3112.github.io/paint-with-light/">Open the project</a></p>
+</header>
+<figure class="hero"><a href="img/paint-background.jpg" aria-label="Open full size: Paint with light showing a mirrored orange and blue pattern on midnight blue with brush and layer panels"><img src="img/paint-background.jpg" width="1200" height="750" alt="Paint with light showing a mirrored orange and blue pattern on midnight blue with brush and layer panels" loading="eager"></a><figcaption>Three layers, twelve folds of symmetry, no artistic training.</figcaption></figure>
+<section class="card" aria-labelledby="quick"><h2 id="quick">In 30 seconds</h2><dl><div><dt>What it is</dt><dd>A painting app where every stroke is mirrored around the centre.</dd></div><div><dt>Who it is for</dt><dd>Portfolio visitors with a minute to spare. Assumed.</dd></div><div><dt>Skill needed</dt><dd>None. That was a requirement.</dd></div><div><dt>What you leave with</dt><dd>A picture, saved to your device.</dd></div></dl>
+<p class="role"><strong>My part.</strong> I was the product owner. I decided what to build, set the requirements and reviewed the result. The code was written with AI tools.</p></section>
+<section id="story"><h2>The story</h2><p>This portfolio has a trail of light behind the cursor. It was fun to move around, but a visitor could not keep what they made. </p>
+<p>Paint with light is the version where you can keep it. It uses the same painting engine, with proper controls and a save button.</p>
+<h3>Who I had in mind</h3>
+<p>Someone who came to look at my work and deserves a break from it. It had to look good with no skill, give some control without a wall of buttons, and let people take the result away.</p></section>
+<section id="use"><h2>How to use it</h2><ol class="steps">
+<li><h3>Move</h3><p>On a computer, just move the pointer. On a phone, draw with a finger. The pattern appears at once and repeats around the centre.</p><div class="shots"><figure><a href="img/paint-first.jpg" aria-label="Open full size: A thin mirrored line pattern on black after the first movement"><img src="img/paint-first.jpg" width="1200" height="750" alt="A thin mirrored line pattern on black after the first movement" loading="lazy"></a><figcaption>One lazy loop of the mouse.</figcaption></figure></div></li>
+<li><h3>Choose a brush</h3><p>There are 12 styles, from Silk threads to Lightning. Pick a colour, a size and how many times the stroke repeats, from 2 to 24. Tick Paint only while pressed for more control.</p></li>
+<li><h3>Build it up in layers</h3><p>Add up to five. Each one can be hidden, moved, cleared or deleted without touching the rest. Undo is there for when you do touch the rest.</p><div class="shots"><figure><a href="img/paint-layers.jpg" aria-label="Open full size: Three layers listed in the Layers panel, with an orange and blue pattern"><img src="img/paint-layers.jpg" width="1200" height="750" alt="Three layers listed in the Layers panel, with an orange and blue pattern" loading="lazy"></a><figcaption>Orange Calligraphy on one layer, blue Twinkle stars on another.</figcaption></figure></div></li>
+<li><h3>Change the background</h3><p>Seven colours, or your own. On a light background the paint gets darker so that it still shows.</p><div class="shots"><figure><a href="img/paint-saved.jpg" aria-label="Open full size: The same pattern on a cream background with a message that the picture was saved"><img src="img/paint-saved.jpg" width="1200" height="750" alt="The same pattern on a cream background with a message that the picture was saved" loading="lazy"></a><figcaption>Cream, with the paint darkened to match.</figcaption></figure></div></li>
+<li><h3>Save it</h3><p>Save image puts a PNG in your downloads. Only the painting is saved, not the buttons.</p><div class="shots"><figure><a href="img/paint-file.jpg" aria-label="Open full size: The saved picture, a brown and teal pattern on cream with no controls"><img src="img/paint-file.jpg" width="1200" height="750" alt="The saved picture, a brown and teal pattern on cream with no controls" loading="lazy"></a><figcaption>The file you get. Frame at your own discretion.</figcaption></figure></div></li>
+</ol></section>
+<section id="features"><h2>What it does</h2><ul class="ticks"><li>12 brush styles</li><li>Symmetry from 2 to 24 folds, with or without mirroring</li><li>Up to five layers</li><li>Seven background colours, or your own</li><li>Undo, including for deleted layers</li><li>With reduced motion switched on, it paints only when you press</li></ul></section>
+<section id="hood"><h2>Under the hood</h2><ol class="flow"><li><strong>Pointer or finger</strong><span>Where you move</span></li><li><strong>Painting engine</strong><span>Shared with the portfolio</span></li><li><strong>One canvas per layer</strong><span>Stacked in order</span></li><li><strong>PNG file</strong><span>Layers and background together</span></li></ol><p>Plain JavaScript and the Canvas API.</p></section>
+<section id="decisions"><h2>Decisions and trade-offs</h2><p>Every choice cost something. Here is the bill.</p><div class="scroll" tabindex="0" role="region" aria-label="Decisions and trade-offs"><table><thead><tr><th scope="col">I chose</th><th scope="col">Because</th><th scope="col">It cost</th></tr></thead><tbody><tr><td>One engine for the portfolio effect and the app</td><td>A fix in one place fixes both</td><td>A change has to be checked in both</td></tr><tr><td>Limit the number of pixels per canvas</td><td>Stays smooth on phones and 4K screens</td><td>Very large screens look slightly softer</td></tr><tr><td>Stop at five layers</td><td>Keeps memory use sensible</td><td>Someone, somewhere, wanted six</td></tr></tbody></table></div><h3>What I left out</h3><ul><li>A full drawing tool. Those exist and they have manuals.</li><li>Accounts and a gallery. Saving a file does the job.</li></ul></section>
+<section id="requirements"><h2>Requirements and user stories</h2><p>I wrote these up after the build, from what the product does. They are here for the people who enjoy an acceptance criterion.</p>
+<details><summary>Requirements (5)</summary><div class="scroll" tabindex="0" role="region" aria-label="Requirements"><table><thead><tr><th scope="col">ID</th><th scope="col">Priority</th><th scope="col">Acceptance criterion</th></tr></thead><tbody><tr><td>R1</td><td>Must</td><td>Painting follows the pointer and mirrors around the centre</td></tr><tr><td>R2</td><td>Must</td><td>Choice of style, colour, symmetry and size</td></tr><tr><td>R3</td><td>Must</td><td>Save the picture</td></tr><tr><td>R4</td><td>Should</td><td>Layers with reorder, clear, delete and undo</td></tr><tr><td>R5</td><td>Should</td><td>Turning a phone does not crop the painting</td></tr></tbody></table></div></details>
+<details><summary>User stories (3)</summary><ul><li>As a visitor, I want a pattern as soon as I move so that I get it at once.</li><li>As a painter, I want layers so that I can change one part without losing the rest.</li><li>As a painter, I want to save it so that I can share it.</li></ul></details></section>
+<section id="measure"><h2>How I would measure it</h2><p>None of this is tracked yet, so there are no impressive numbers here. This is what I would look at first.</p><dl class="measures"><div><dt>Opens</dt><dd>Share of portfolio visitors who open the full app.</dd></div><div><dt>Saves</dt><dd>Share who save a picture. Nobody saves something they do not like.</dd></div><div><dt>Layers per session</dt><dd>Shows whether the extra control is used.</dd></div></dl></section>
+<section id="limits"><h2>Limits and what is next</h2><div class="split"><div><h3>What to know</h3><ul><li>Several layers use a lot of memory on older phones.</li></ul></div><div><h3>What I would do next</h3><ol><li>Watch people use it for the first time on a phone</li></ol></div></div></section>
+<nav class="more" aria-label="Other walkthroughs"><a href="soundprint.html"><span>Previous</span>Soundprint</a><a href="portfolio.html"><span>Next</span>This portfolio</a></nav>
+<footer>Screenshots taken on 28 December 2026. Apps change, so yours may look a little different.</footer>
+</main>
+</div>
+<script src="brief.js"></script>
+</body>
+</html>

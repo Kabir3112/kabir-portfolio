@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>This portfolio walkthrough | Kabir Mehta</title>
+  <meta name="description" content="A walkthrough of this portfolio site, where an avatar watches the project you point at.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="brief.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the walkthrough</a>
+<nav class="bar" aria-label="Site"><a href="../">&larr; Kabir Mehta</a><button type="button" id="print">Print or save as PDF</button></nav>
+<div class="page">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#story">The story</a></li><li><a href="#use">How to use it</a></li><li><a href="#features">What it does</a></li><li><a href="#hood">Under the hood</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#measure">Measuring it</a></li><li><a href="#limits">Limits and next</a></li></ol></nav>
+<main id="main" tabindex="-1">
+<header>
+  <p class="kicker">Product walkthrough · Live</p>
+  <h1>This portfolio</h1>
+  <p class="lede">A portfolio that looks back at you.</p>
+  <p class="links"><a class="btn" href="../">Go to the site</a></p>
+</header>
+<figure class="hero"><a href="img/portfolio-intro.jpg" aria-label="Open full size: Opening screen with an illustrated avatar, the name Kabir Mehta and a Scroll or tap to enter button"><img src="img/portfolio-intro.jpg" width="1200" height="720" alt="Opening screen with an illustrated avatar, the name Kabir Mehta and a Scroll or tap to enter button" loading="eager"></a><figcaption>The front door. Those eyes will follow your cursor from here on.</figcaption></figure>
+<section class="card" aria-labelledby="quick"><h2 id="quick">In 30 seconds</h2><dl><div><dt>What it is</dt><dd>The site you are on. My work, with somebody watching.</dd></div><div><dt>Who it is for</dt><dd>Recruiters and hiring managers for product and business analysis roles.</dd></div><div><dt>What it has to do</dt><dd>Let a busy person see and try real projects quickly.</dd></div><div><dt>What it runs on</dt><dd>Plain HTML, CSS and JavaScript, plus Supabase for content.</dd></div></dl>
+<p class="role"><strong>My part.</strong> I was the product owner. I decided what to build, set the requirements and reviewed the result. The code was written with AI tools.</p></section>
+<section id="story"><h2>The story</h2><p>A CV can say “built a dashboard”. It cannot let you click on it. If the point is to show how I think about products, the products should be right there, open and working.</p>
+<p>The people reading usually have a stack of other candidates to get through, so the site has two jobs that pull in different directions: be quick, and be remembered.</p>
+<h3>Who I had in mind</h3>
+<p>Recruiters and hiring managers, often short of time. You, possibly. Hello.</p></section>
+<section id="use"><h2>How to use it</h2><ol class="steps">
+<li><h3>Come in</h3><p>Scroll, tap or press Enter. The first screen says who I am, with my work and resume one click away.</p><div class="shots"><figure><a href="img/portfolio-hero.jpg" aria-label="Open full size: Home section with a short introduction, buttons for work and resume, and the avatar"><img src="img/portfolio-hero.jpg" width="1200" height="720" alt="Home section with a short introduction, buttons for work and resume, and the avatar" loading="lazy"></a><figcaption>They’re not staring. They’re networking.</figcaption></figure></div></li>
+<li><h3>Find the projects</h3><p>What I’m building shows all eight at once, each with a screenshot and a status. Live means live, and a pilot is called a pilot.</p><div class="shots"><figure><a href="img/portfolio-grid.jpg" aria-label="Open full size: Grid of eight project tiles around the avatar"><img src="img/portfolio-grid.jpg" width="1200" height="720" alt="Grid of eight project tiles around the avatar" loading="lazy"></a><figcaption>Eight projects and one supervisor.</figcaption></figure></div></li>
+<li><h3>Point at one</h3><p>The avatar looks at it and a short description appears. Keyboard and touch work too.</p><div class="shots"><figure><a href="img/portfolio-hover.jpg" aria-label="Open full size: Pointing at the Converge tile shows its description and the avatar looks towards it"><img src="img/portfolio-hover.jpg" width="1200" height="720" alt="Pointing at the Converge tile shows its description and the avatar looks towards it" loading="lazy"></a><figcaption>Pointing at Converge. Note the eyes.</figcaption></figure></div></li>
+<li><h3>Open it, or take the walkthrough</h3><p>The tile opens the project itself. The button opens a page like this one, with the story, the decisions and the parts that do not work yet.</p></li>
+<li><h3>Read it on a phone</h3><p>The grid turns into a single column.</p><div class="shots tall"><figure><a href="img/portfolio-phone.jpg" aria-label="Open full size: Phone view with project tiles stacked in one column around the avatar"><img src="img/portfolio-phone.jpg" width="390" height="844" alt="Phone view with project tiles stacked in one column around the avatar" loading="lazy"></a><figcaption>Same projects, less elbow room.</figcaption></figure></div></li>
+<li><h3>Say hello</h3><p>There is a contact form at the end, plus keys for email, LinkedIn and my resume.</p><div class="shots"><figure><a href="img/portfolio-contact.jpg" aria-label="Open full size: Contact section with a form and three hanging keys"><img src="img/portfolio-contact.jpg" width="1200" height="720" alt="Contact section with a form and three hanging keys" loading="lazy"></a><figcaption>Three keys, no locks.</figcaption></figure></div></li>
+</ol></section>
+<section id="features"><h2>What it does</h2><ul class="ticks"><li>A project grid watched by an avatar</li><li>A walkthrough for every project</li><li>An admin page, so I can change text without touching code</li><li>A contact form</li><li>Built in text, so the site still works if the database does not</li><li>A trail of light that grew up to be Paint with light</li></ul></section>
+<section id="hood"><h2>Under the hood</h2><ol class="flow"><li><strong>Admin page</strong><span>I edit the text</span></li><li><strong>Supabase</strong><span>Stores content and checks who I am</span></li><li><strong>Static pages</strong><span>With built in text as a backup</span></li><li><strong>Your browser</strong><span>And a pair of eyes</span></li></ol><p>Plain HTML, CSS and JavaScript with no build step, and Supabase.</p></section>
+<section id="decisions"><h2>Decisions and trade-offs</h2><p>Every choice cost something. Here is the bill.</p><div class="scroll" tabindex="0" role="region" aria-label="Decisions and trade-offs"><table><thead><tr><th scope="col">I chose</th><th scope="col">Because</th><th scope="col">It cost</th></tr></thead><tbody><tr><td>No framework</td><td>Quick to load and easy to host</td><td>More wiring by hand</td></tr><tr><td>Keep backup text in the page</td><td>It never shows up empty</td><td>The content lives in two places</td></tr><tr><td>Keep the grid instead of one featured project</td><td>You can see everything at once and pick what matters to you</td><td>Less room per project, which is why these pages exist</td></tr><tr><td>Replace short briefs with walkthroughs</td><td>Screenshots explain a product faster than a requirements table</td><td>Screenshots go out of date and need retaking</td></tr></tbody></table></div><h3>What I left out</h3><ul><li>A blog. I would have to write it.</li><li>A heavy 3D experience. Nobody should wait for a CV to load.</li></ul></section>
+<section id="requirements"><h2>Requirements and user stories</h2><p>I wrote these up after the build, from what the product does. They are here for the people who enjoy an acceptance criterion.</p>
+<details><summary>Requirements (4)</summary><div class="scroll" tabindex="0" role="region" aria-label="Requirements"><table><thead><tr><th scope="col">ID</th><th scope="col">Priority</th><th scope="col">Acceptance criterion</th></tr></thead><tbody><tr><td>R1</td><td>Must</td><td>Each project has a preview, a status and a link</td></tr><tr><td>R2</td><td>Must</td><td>The site still works if the database is unreachable</td></tr><tr><td>R3</td><td>Must</td><td>Only the owner can edit content</td></tr><tr><td>R4</td><td>Should</td><td>Works on laptop and phone</td></tr></tbody></table></div></details>
+<details><summary>User stories (3)</summary><ul><li>As a recruiter, I want to scan all projects at once so that I can pick the relevant one.</li><li>As a hiring manager, I want a walkthrough so that I understand the decisions.</li><li>As the owner, I want an admin page so that I can update text myself.</li></ul></details></section>
+<section id="measure"><h2>How I would measure it</h2><p>None of this is tracked yet, so there are no impressive numbers here. This is what I would look at first.</p><dl class="measures"><div><dt>Projects opened</dt><dd>Share of visitors who open at least one.</dd></div><div><dt>Walkthroughs opened</dt><dd>Whether anyone wants the longer story. You are helping.</dd></div><div><dt>Messages</dt><dd>The number that pays the rent.</dd></div></dl></section>
+<section id="limits"><h2>Limits and what is next</h2><div class="split"><div><h3>What to know</h3><ul><li>The animation can distract some visitors.</li><li>Eye following has been checked on an emulated phone, not yet on many real ones.</li></ul></div><div><h3>What I would do next</h3><ol><li>Ask a few recruiters to try it, and listen</li><li>Check the eyes on more phones</li></ol></div></div></section>
+<nav class="more" aria-label="Other walkthroughs"><a href="paint-with-light.html"><span>Previous</span>Paint with light</a><a href="ocean-atlas.html"><span>Next</span>OceanAtlas</a></nav>
+<footer>Screenshots taken on 28 December 2026. Apps change, so yours may look a little different.</footer>
+</main>
+</div>
+<script src="brief.js"></script>
+</body>
+</html>

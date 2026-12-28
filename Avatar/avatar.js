@@ -43,8 +43,9 @@ class EyeTracker {
     this.idleClock  = 0;
 
     this._handleMouseMove = (e) => {
-      this.mouse.x    = e.clientX;
-      this.mouse.y    = e.clientY;
+      const at = e.touches?.[0] ?? e;
+      this.mouse.x    = at.clientX;
+      this.mouse.y    = at.clientY;
       this.lastMoveAt = Date.now();
     };
 
@@ -52,15 +53,15 @@ class EyeTracker {
       this._initDebugMode();
     }
 
-    /* The loop only runs when there is a cursor to follow and the avatar
-       is on screen. Eyes sit centred the rest of the time. */
-    this.canHover = window.matchMedia('(hover: hover)');
+    /* The loop only runs while the avatar is on screen, and never for people
+       who ask for reduced motion: their eyes sit centred. */
+    this.calm     = window.matchMedia('(prefers-reduced-motion: reduce)');
     this.onScreen = true;
     this._raf     = null;
     this._frame   = this._tick.bind(this);
     this._centre();
 
-    this.canHover.addEventListener?.('change', () => this._sync());
+    this.calm.addEventListener?.('change', () => this._sync());
     if (window.IntersectionObserver) {
       new IntersectionObserver(([entry]) => {
         this.onScreen = entry.isIntersecting;
@@ -68,6 +69,9 @@ class EyeTracker {
       }).observe(container);
     }
     window.addEventListener('mousemove', this._handleMouseMove);
+    /* Touch, not pointer, events: those stop as soon as a drag becomes a scroll. */
+    window.addEventListener('touchstart', this._handleMouseMove, { passive: true });
+    window.addEventListener('touchmove', this._handleMouseMove, { passive: true });
     this._sync();
   }
 
@@ -87,14 +91,14 @@ class EyeTracker {
   }
 
   _sync() {
-    const run = this.canHover.matches && this.onScreen;
+    const run = !this.calm.matches && this.onScreen;
     if (run && !this._raf) {
       this._raf = requestAnimationFrame(this._frame);
     } else if (!run && this._raf) {
       cancelAnimationFrame(this._raf);
       this._raf = null;
     }
-    if (!this.canHover.matches) this._centre();
+    if (this.calm.matches) this._centre();
   }
 
   _lerp(current, target, t) {
@@ -207,6 +211,8 @@ class EyeTracker {
 
   destroy() {
     window.removeEventListener('mousemove', this._handleMouseMove);
+    window.removeEventListener('touchstart', this._handleMouseMove);
+    window.removeEventListener('touchmove', this._handleMouseMove);
     cancelAnimationFrame(this._raf);
   }
 }

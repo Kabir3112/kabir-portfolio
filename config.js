@@ -15,4 +15,6 @@
    ============================================================ */
 
 window.SUPABASE_URL      = 'https://gnfqwqiegsdralfxzymn.supabase.co';
+/* Set to true after running admin-schema.sql in Supabase. */
+window.SITE_CONTENT_DB   = false;
 window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImduZnF3cWllZ3NkcmFsZnh6eW1uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUyMTQ1NjksImV4cCI6MjA5MDc5MDU2OX0.vLgmmabfHJfAjk7dWPgsxTiT39bffuhVGNRz6h-5peQ';

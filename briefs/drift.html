@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drift walkthrough | Kabir Mehta</title>
+  <meta name="description" content="A walkthrough of Drift, a gravity flipping arcade game with one control and 15 levels.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="brief.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the walkthrough</a>
+<nav class="bar" aria-label="Site"><a href="../">&larr; Kabir Mehta</a><button type="button" id="print">Print or save as PDF</button></nav>
+<div class="page">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#story">The story</a></li><li><a href="#use">How to use it</a></li><li><a href="#features">What it does</a></li><li><a href="#hood">Under the hood</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#measure">Measuring it</a></li><li><a href="#limits">Limits and next</a></li></ol></nav>
+<main id="main" tabindex="-1">
+<header>
+  <p class="kicker">Product walkthrough · Live</p>
+  <h1>Drift</h1>
+  <p class="lede">One button. Fifteen levels. Gravity is more of a suggestion.</p>
+  <p class="links"><a class="btn" href="https://kabir3112.github.io/drift-game/" target="_blank" rel="noopener">Open the project ↗</a></p>
+</header>
+
+<section class="card" aria-labelledby="quick"><h2 id="quick">In 30 seconds</h2><dl><div><dt>What it is</dt><dd>A small arcade game. Flip gravity, miss the walls.</dd></div><div><dt>Who it is for</dt><dd>Casual players with a few spare minutes. Assumed.</dd></div><div><dt>How long a round takes</dt><dd>Level 1 lasts 8 seconds, if it goes well.</dd></div><div><dt>What it runs on</dt><dd>Your browser. Phone or keyboard, no account.</dd></div></dl>
+<p class="role"><strong>My part.</strong> I was the product owner. I decided what to build, set the requirements and reviewed the result. The code was written with AI tools.</p></section>
+<section id="story"><h2>The story</h2><p>The brief to myself was short: a game you can learn in seconds that still gets harder over time.</p>
+<p>That ruled out most things. No tutorial with six screens, no controls page, no second button. You tap, gravity flips, and the rest is your problem.</p>
+<h3>Who I had in mind</h3>
+<p>Someone on a phone or at a keyboard with a few minutes to spare. I have not play tested it with a group yet, so the difficulty is my best judgement and not proof.</p></section>
+<section id="use"><h2>How to use it</h2><ol class="steps">
+<li><h3>Press Play</h3><p>The game may take a moment to load the first time. Press Play for the tutorial, or Levels if you do not need instructions.</p><div class="shots tall"><figure><a href="img/drift-home.jpg" aria-label="Open full size: Drift title screen with Play, Levels, Settings and About buttons and a small rocket"><img src="img/drift-home.jpg" width="540" height="960" alt="Drift title screen with Play, Levels, Settings and About buttons and a small rocket" loading="lazy"></a><figcaption>The front door. Play is the big one.</figcaption></figure></div></li>
+<li><h3>Tap to flip gravity</h3><p>Tap anywhere, or press Space. The rocket falls the other way until you flip it again. Keep it inside the gap.</p><div class="shots tall"><figure><a href="img/drift-tutorial.jpg" aria-label="Open full size: Tutorial screen reading Tap anywhere, flip gravity, with the rocket approaching a gap between two walls"><img src="img/drift-tutorial.jpg" width="540" height="960" alt="Tutorial screen reading Tap anywhere, flip gravity, with the rocket approaching a gap between two walls" loading="lazy"></a><figcaption>That is the whole control scheme.</figcaption></figure></div></li>
+<li><h3>Collect the eggs</h3><p>The glowing blue things are eggs. They float around the gaps and they are how you earn the third star.</p><div class="shots tall"><figure><a href="img/drift-eggs.jpg" aria-label="Open full size: Tutorial screen reading Collect eggs for stars, with a glowing blue egg ahead of the rocket"><img src="img/drift-eggs.jpg" width="540" height="960" alt="Tutorial screen reading Collect eggs for stars, with a glowing blue egg ahead of the rocket" loading="lazy"></a><figcaption>They do not look like eggs. You will get used to it.</figcaption></figure></div></li>
+<li><h3>Fill the bar</h3><p>Stay alive until the time runs out. The tutorial asks for 15 seconds.</p><div class="shots tall"><figure><a href="img/drift-tutorial-done.jpg" aria-label="Open full size: Tutorial complete screen with a Start levels button"><img src="img/drift-tutorial-done.jpg" width="540" height="960" alt="Tutorial complete screen with a Start levels button" loading="lazy"></a><figcaption>Ready to fly for real.</figcaption></figure></div></li>
+<li><h3>Choose a level</h3><p>There are 15. Clear one and the next unlocks. The gaps get smaller, the walls come faster and the target times climb, up to 50 seconds on the last one.</p><div class="shots tall"><figure><a href="img/drift-levels.jpg" aria-label="Open full size: Level select screen with level 1 open and levels 2 to 15 locked"><img src="img/drift-levels.jpg" width="540" height="960" alt="Level select screen with level 1 open and levels 2 to 15 locked" loading="lazy"></a><figcaption>Fourteen locks and one open door.</figcaption></figure></div></li>
+<li><h3>Crash, then retry</h3><p>You will. The screen shows how far you got and how many eggs you had, with Retry first.</p><div class="shots tall"><figure><a href="img/drift-over.jpg" aria-label="Open full size: Game over screen showing 4.2 seconds out of 8 with Retry and Menu buttons"><img src="img/drift-over.jpg" width="540" height="960" alt="Game over screen showing 4.2 seconds out of 8 with Retry and Menu buttons" loading="lazy"></a><figcaption>4.2 seconds out of 8.</figcaption></figure></div></li>
+<li><h3>Clear it</h3><p>Surviving clears the level. Every egg gets you three stars.</p><div class="shots tall"><figure><a href="img/drift-clear.jpg" aria-label="Open full size: Level clear screen with two stars out of three, zero of four eggs and a Next level button"><img src="img/drift-clear.jpg" width="540" height="960" alt="Level clear screen with two stars out of three, zero of four eggs and a Next level button" loading="lazy"></a><figcaption>Two stars with no eggs at all. Full disclosure: the pilot in these screenshots is a script, not me.</figcaption></figure></div></li>
+</ol></section>
+<section id="features"><h2>What it does</h2><ul class="ticks"><li>One control: tap or Space</li><li>A short tutorial you can skip</li><li>15 levels that unlock in order</li><li>Eggs, and up to three stars a level</li><li>Best time and stars are saved on your device</li><li>Sound on or off, and a reset for a fresh start</li></ul></section>
+<section id="hood"><h2>Under the hood</h2><ol class="flow"><li><strong>Level settings</strong><span>Gap, speed, spacing, target time and eggs</span></li><li><strong>Game loop</strong><span>Built in Godot</span></li><li><strong>Local save</strong><span>Stars, best times and unlocks</span></li><li><strong>Web export</strong><span>Runs in the browser</span></li></ol><p>Godot 4 and GDScript, exported to the web.</p></section>
+<section id="decisions"><h2>Decisions and trade-offs</h2><p>Every choice cost something. Here is the bill.</p><div class="scroll" tabindex="0" role="region" aria-label="Decisions and trade-offs"><table><thead><tr><th scope="col">I chose</th><th scope="col">Because</th><th scope="col">It cost</th></tr></thead><tbody><tr><td>One button</td><td>Works the same on a phone and a keyboard</td><td>Limited depth</td></tr><tr><td>Difficulty as a table of numbers</td><td>Any level can be tuned by changing one row</td><td>The numbers come from judgement, not player data</td></tr><tr><td>Stars depend on eggs, not on survival alone</td><td>Gives a reason to take a risk and to replay</td><td>Two stars come cheap, so only the third means much</td></tr></tbody></table></div><h3>What I left out</h3><ul><li>Multiplayer. One rocket is enough to worry about.</li><li>Accounts and online scores. Nobody should need a password to hit a wall.</li></ul></section>
+<section id="requirements"><h2>Requirements and user stories</h2><p>I wrote these up after the build, from what the product does. They are here for the people who enjoy an acceptance criterion.</p>
+<details><summary>Requirements (5)</summary><div class="scroll" tabindex="0" role="region" aria-label="Requirements"><table><thead><tr><th scope="col">ID</th><th scope="col">Priority</th><th scope="col">Acceptance criterion</th></tr></thead><tbody><tr><td>R1</td><td>Must</td><td>Tap or Space flips gravity</td></tr><tr><td>R2</td><td>Must</td><td>Surviving the target time clears the level and unlocks the next</td></tr><tr><td>R3</td><td>Must</td><td>Hitting an obstacle ends the run with a retry</td></tr><tr><td>R4</td><td>Should</td><td>Up to three stars, based on eggs collected</td></tr><tr><td>R5</td><td>Should</td><td>Best time and stars are saved</td></tr></tbody></table></div></details>
+<details><summary>User stories (3)</summary><ul><li>As a new player, I want one control so that I can start at once.</li><li>As a returning player, I want my progress kept.</li><li>As a skilled player, I want stars so that I have a reason to replay.</li></ul></details></section>
+<section id="measure"><h2>How I would measure it</h2><p>None of this is tracked yet, so there are no impressive numbers here. This is what I would look at first.</p><dl class="measures"><div><dt>Highest level reached</dt><dd>Shows where people stop.</dd></div><div><dt>Retries per level</dt><dd>A sudden jump means a level is unfair, not that players got worse.</dd></div><div><dt>Return visits</dt><dd>The honest test for any game.</dd></div></dl></section>
+<section id="limits"><h2>Limits and what is next</h2><div class="split"><div><h3>What to know</h3><ul><li>The web version is a large first download.</li><li>Difficulty has not been tested with a group.</li></ul></div><div><h3>What I would do next</h3><ol><li>Play test levels 6 to 15 with real people</li><li>Rethink how the second star is earned</li></ol></div></div></section>
+<nav class="more" aria-label="Other walkthroughs"><a href="interface-demos.html"><span>Previous</span>Interface demos</a><a href="converge.html"><span>Next</span>Converge</a></nav>
+<footer>Screenshots taken on 28 December 2026. Apps change, so yours may look a little different.</footer>
+</main>
+</div>
+<script src="brief.js"></script>
+</body>
+</html>

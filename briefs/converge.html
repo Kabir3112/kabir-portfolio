@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Converge walkthrough | Kabir Mehta</title>
+  <meta name="description" content="A walkthrough of Converge, a tech and AI newsletter that keeps the stories the most newsletters ran.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="brief.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the walkthrough</a>
+<nav class="bar" aria-label="Site"><a href="../">&larr; Kabir Mehta</a><button type="button" id="print">Print or save as PDF</button></nav>
+<div class="page">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#story">The story</a></li><li><a href="#use">How to use it</a></li><li><a href="#features">What it does</a></li><li><a href="#hood">Under the hood</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#measure">Measuring it</a></li><li><a href="#limits">Limits and next</a></li></ol></nav>
+<main id="main" tabindex="-1">
+<header>
+  <p class="kicker">Product walkthrough · Pilot</p>
+  <h1>Converge</h1>
+  <p class="lede">I read seventeen newsletters so that you can read one. Well, a script did.</p>
+  <p class="links"><a class="btn" href="https://kabir3112.github.io/converge/" target="_blank" rel="noopener">Open the project ↗</a></p>
+</header>
+<figure class="hero"><a href="img/converge-cover.jpg" aria-label="Open full size: Front of the 15 October 2026 issue with the headline The stories the most newsletters ran"><img src="img/converge-cover.jpg" width="1200" height="750" alt="Front of the 15 October 2026 issue with the headline The stories the most newsletters ran" loading="eager"></a><figcaption>The issue from 15 October 2026. 66 emails went in and 11 items came out.</figcaption></figure>
+<section class="card" aria-labelledby="quick"><h2 id="quick">In 30 seconds</h2><dl><div><dt>What it is</dt><dd>A tech and AI newsletter that keeps the stories several others ran.</dd></div><div><dt>Who it is for</dt><dd>People who use AI every day, and students. Not engineers.</dd></div><div><dt>Where it is</dt><dd>A pilot. Three web issues in October 2026.</dd></div><div><dt>What it costs to run</dt><dd>Nothing.</dd></div></dl>
+<p class="role"><strong>My part.</strong> I was the product owner. I decided what to build, set the requirements and reviewed the result. The code was written with AI tools.</p></section>
+<section id="story"><h2>The story</h2><p>Follow enough tech newsletters and you read the same story five times, with an advert between each one. The repetition is annoying. It is also useful: if several editors who do not work together all picked the same story, it probably matters.</p>
+<p>Converge is built on that idea. It counts how many separate newsletters carried each story and puts the most shared ones at the top.</p>
+<h3>Who I had in mind</h3>
+<p>People who use AI every day and students. They want to know what happened and what it means, without the engineering detail.</p>
+<h3>What the pilot has done so far</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Pilot issues"><table><thead><tr><th>Issue</th><th>Emails read</th><th>Items kept</th></tr></thead><tbody><tr><td>9 October</td><td>71</td><td>10</td></tr><tr><td>12 October</td><td>128</td><td>8</td></tr><tr><td>15 October</td><td>66</td><td>11</td></tr></tbody></table></div></section>
+<section id="use"><h2>How to use it</h2><ol class="steps">
+<li><h3>Start with the top stories</h3><p>Two stories get the full treatment: a short summary and a few lines on what it means. The small print shows the source, the date and how many newsletters ran it.</p><div class="shots"><figure><a href="img/converge-top.jpg" aria-label="Open full size: Two top story cards with summaries, What it means points and a count of newsletters"><img src="img/converge-top.jpg" width="1200" height="750" alt="Two top story cards with summaries, What it means points and a count of newsletters" loading="lazy"></a><figcaption>“In 5 newsletters” is the reason that story is first.</figcaption></figure></div></li>
+<li><h3>Skim Worth a Click</h3><p>Shorter cards for stories that deserve a look. Each has enough of a summary to help you decide not to click, which is also a service.</p><div class="shots"><figure><a href="img/converge-click.jpg" aria-label="Open full size: Worth a Click section with five short story cards"><img src="img/converge-click.jpg" width="1200" height="750" alt="Worth a Click section with five short story cards" loading="lazy"></a><figcaption>Five cards in this issue. If fewer pass the checks, fewer appear.</figcaption></figure></div></li>
+<li><h3>Finish with More to Read</h3><p>Headlines and links only.</p><div class="shots"><figure><a href="img/converge-more.jpg" aria-label="Open full size: More to Read section with four headlines and the page footer"><img src="img/converge-more.jpg" width="1200" height="750" alt="More to Read section with four headlines and the page footer" loading="lazy"></a><figcaption>The end. It does have one, unlike most feeds.</figcaption></figure></div></li>
+<li><h3>Look back</h3><p>The dates at the top of the page open the earlier pilot issues.</p></li>
+</ol></section>
+<section id="features"><h2>What it does</h2><ul class="ticks"><li>Stories ranked by how many separate newsletters carried them</li><li>One publisher with many editions counts once</li><li>A short summary and takeaways for the top stories</li><li>Adverts, job links and sign up pages filtered out</li><li>11 automatic checks in every build</li><li>Past issues one click away</li></ul></section>
+<section id="hood"><h2>Under the hood</h2><ol class="flow"><li><strong>Dedicated inbox</strong><span>Read only</span></li><li><strong>Sort and rank</strong><span>Real links found, adverts dropped, stories counted</span></li><li><strong>Editing pass</strong><span>Plain English, one voice</span></li><li><strong>11 checks</strong><span>Links, repeats, dates, secrets and more</span></li><li><strong>My approval</strong><span>Nothing goes out without it</span></li><li><strong>Web page</strong><span>Published</span></li></ol><p>Python with its standard library only, and static HTML and CSS.</p></section>
+<section id="decisions"><h2>Decisions and trade-offs</h2><p>Every choice cost something. Here is the bill.</p><div class="scroll" tabindex="0" role="region" aria-label="Decisions and trade-offs"><table><thead><tr><th scope="col">I chose</th><th scope="col">Because</th><th scope="col">It cost</th></tr></thead><tbody><tr><td>A web page first, not an email</td><td>There was nobody to send it to yet</td><td>No reminder brings readers back</td></tr><tr><td>Fixed rules to pick stories, no language model</td><td>Free, and the same input gives the same answer</td><td>It can tell an article from an advert, but not whether the topic fits</td></tr><tr><td>Scripts for the checks, not standing AI agents</td><td>Same result every run, at no cost</td><td>Judgement still needs a person</td></tr><tr><td>Ship a short issue instead of padding it</td><td>Seven good links beat eight with one embarrassment</td><td>Issues vary in length</td></tr></tbody></table></div><h3>What I left out</h3><ul><li>Email delivery. It waits until there are subscribers.</li><li>AI that chooses the stories. The count of newsletters is the whole point, so I kept it simple and visible.</li></ul></section>
+<section id="requirements"><h2>Requirements and user stories</h2><p>I wrote these up after the build, from what the product does. They are here for the people who enjoy an acceptance criterion.</p>
+<details><summary>Requirements (4)</summary><div class="scroll" tabindex="0" role="region" aria-label="Requirements"><table><thead><tr><th scope="col">ID</th><th scope="col">Priority</th><th scope="col">Acceptance criterion</th></tr></thead><tbody><tr><td>R1</td><td>Must</td><td>Read about 17 newsletters from a dedicated inbox, read only</td></tr><tr><td>R2</td><td>Must</td><td>Never publish a broken link, a leaked secret or a repeat</td></tr><tr><td>R3</td><td>Must</td><td>Email and web content is treated as data, never as instructions</td></tr><tr><td>R4</td><td>Should</td><td>Ship a short issue instead of padding it</td></tr></tbody></table></div></details>
+<details><summary>User stories (3)</summary><ul><li>As a reader, I want the stories that many sources ran so that I do not miss what matters.</li><li>As a reader, I want a plain summary and what it means so that I can decide whether to click.</li><li>As the editor, I want checks to run automatically so that I only review content.</li></ul></details></section>
+<section id="measure"><h2>How I would measure it</h2><p>None of this is tracked yet, so there are no impressive numbers here. This is what I would look at first.</p><dl class="measures"><div><dt>Clicks per issue</dt><dd>Did anything earn a click?</dd></div><div><dt>Returning readers</dt><dd>The real test, since no email nudges them back.</dd></div><div><dt>Junk found after publishing</dt><dd>The target is none.</dd></div></dl></section>
+<section id="limits"><h2>Limits and what is next</h2><div class="split"><div><h3>What to know</h3><ul><li>An off topic story can still pass the rules.</li><li>Newsletters change their layout, and that can break the reading step.</li><li>There is no way to subscribe from the page yet.</li></ul></div><div><h3>What I would do next</h3><ol><li>Run several more pilot issues</li><li>Ask readers what they skip</li><li>Add email once someone wants it</li></ol></div></div></section>
+<nav class="more" aria-label="Other walkthroughs"><a href="drift.html"><span>Previous</span>Drift</a><a href="pit-wall.html"><span>Next</span>Pit Wall</a></nav>
+<footer>Screenshots taken on 28 December 2026. Apps change, so yours may look a little different.</footer>
+</main>
+</div>
+<script src="brief.js"></script>
+</body>
+</html>

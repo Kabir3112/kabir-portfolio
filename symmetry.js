@@ -322,10 +322,9 @@
   }
 
   /* The project tile shows the same cards, and redraws them when pointed at. */
-  const tileLink = PLAY && document.querySelector('.eyes-grid a.eye-tile__title[href$="/play/"]');
+  const tileLink = PLAY && document.querySelector('.eyes-grid a.eye-tile__title[href$="/paint-with-light/"]');
   if (tileLink) {
     const tile = tileLink.closest('.eye-tile'), cards = fan(0.5);
-    tileLink.href = 'play/';
     tile.classList.add('eye-tile--light');
     tile.querySelector('.eye-tile__shot img').replaceWith(cards);
     if (!calm) ['pointerenter', 'focusin'].forEach(on => tile.addEventListener(on, () => cards.play && cards.play()));
@@ -337,7 +336,7 @@
   peek.className = 'play-break play-peek';
   peek.innerHTML = '<div class="play-head"><h2>Paint with light</h2>' +
     `<p>${calm ? 'A small taste of my drawing app.' : 'A small taste of my drawing app. Go on, paint on a card.'}</p></div>` +
-    '<div class="peek-foot"><a class="peek-open" href="play/">Open Paint with light <span aria-hidden="true">&rarr;</span></a>' +
+    '<div class="peek-foot"><a class="peek-open" href="https://kabir3112.github.io/paint-with-light/">Open Paint with light <span aria-hidden="true">&rarr;</span></a>' +
     '<p>Inside: more brush styles, symmetry, layers, background colours and saving your picture.</p></div>';
   peek.querySelector('.play-head').after(fan(0.8));
   (news.closest('.story-block') || news).before(peek);

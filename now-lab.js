@@ -11,6 +11,7 @@
    url    – paste the link; leave '' to show "Link coming soon"
    preview – screenshot shown on the card (images/previews/, 16:10)
    links  – optional extra buttons under the card: { label, url }
+   brief  – the project walkthrough page (briefs/)
    charm  – what hangs on the ring: { shape, label, mark }
             shape: 'blade' | 'fob' | 'bar'
    color  – [r, g, b] of the charm and the threads
@@ -18,6 +19,7 @@
 const NOW_PROJECTS = [
   {
     title: 'OceanAtlas',
+    brief: 'briefs/ocean-atlas.html',
     preview: 'images/previews/ocean-atlas.jpg',
     blurb: 'A 3D globe for exploring the seas: submarine cables, oil pipelines, ships, marine life and ocean weather as layers you can switch on.',
     tag: 'Live',
@@ -27,37 +29,41 @@ const NOW_PROJECTS = [
   },
   {
     title: 'Interface demos',
+    brief: 'briefs/interface-demos.html',
     preview: 'images/previews/interface-demos.jpg',
     blurb: 'Two experiments: an effects engine for loaders, transitions, scroll and hover effects, and a tool that generates artwork from a name.',
     tag: 'Live',
     url: 'https://kabir3112.github.io/interface-demos/',
     links: [
-      { label: 'Effects engine', url: 'https://kabir3112.github.io/interface-demos/effects/' },
-      { label: 'Signature visual', url: 'https://kabir3112.github.io/interface-demos/signature/' },
+      { label: 'Effects engine', url: 'https://kabir3112.github.io/effects-engine/' },
+      { label: 'Signature visual', url: 'https://kabir3112.github.io/signature-visual/' },
     ],
     charm: { shape: 'fob', label: 'Demos', mark: '02' },
     color: [226, 184, 92],
   },
   {
     title: 'Drift',
+    brief: 'briefs/drift.html',
     preview: 'images/previews/drift.jpg',
     blurb: 'A gravity-flipping arcade game built in Godot. Tap, or press Space on a keyboard, to flip and dodge the obstacles.',
     tag: 'Live',
-    url: 'https://kabir3112.github.io/interface-demos/drift/',
+    url: 'https://kabir3112.github.io/drift-game/',
     charm: { shape: 'blade', label: 'Drift', mark: '03' },
     color: [72, 204, 244],
   },
   {
     title: 'Converge',
+    brief: 'briefs/converge.html',
     preview: 'images/previews/converge.jpg',
     blurb: 'A tech and AI email newsletter, in pilot. A script picks stories from the newsletters I follow and I edit them. Three web issues so far.',
     tag: 'Pilot',
-    url: 'https://kabir3112.github.io/interface-demos/converge/',
+    url: 'https://kabir3112.github.io/converge/',
     charm: { shape: 'fob', label: 'Converge', mark: '04' },
     color: [214, 132, 112],
   },
   {
     title: 'Pit Wall',
+    brief: 'briefs/pit-wall.html',
     preview: 'images/previews/pit-wall.jpg',
     blurb: 'A Formula 1 season replay that shows who could still win the championship after each race, and what every driver needed.',
     tag: 'Live',
@@ -67,6 +73,7 @@ const NOW_PROJECTS = [
   },
   {
     title: 'Soundprint',
+    brief: 'briefs/soundprint.html',
     preview: 'images/previews/soundprint.jpg',
     blurb: 'Spotify listening history as a story you play: guess, scratch, flip and share. Built with Python, SQLite and vanilla JavaScript. Shown so far on made-up sample data only.',
     tag: 'Beta (testing ongoing)',
@@ -76,15 +83,17 @@ const NOW_PROJECTS = [
   },
   {
     title: 'Paint with light',
+    brief: 'briefs/paint-with-light.html',
     preview: 'images/previews/paint-with-light.jpg',
     blurb: 'Paint mirrored patterns of light, build them up in layers, and save the picture.',
     tag: 'Live',
-    url: 'https://kabirmehtaresume.netlify.app/play/',
+    url: 'https://kabir3112.github.io/paint-with-light/',
     charm: { shape: 'blade', label: 'Light', mark: '07' },
     color: [190, 160, 240],
   },
   {
     title: 'This portfolio',
+    brief: 'briefs/portfolio.html',
     preview: 'images/previews/portfolio.jpg',
     blurb: 'The site you are on, built hands-on with AI tools. Yes, the eyes are watching your cursor.',
     tag: 'Live',

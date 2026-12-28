@@ -543,6 +543,10 @@
     /* Nothing here is worth 207 KB of supabase-js when a previous visit
        already established the tables are not there. loadSupabase()
        pulls the library only at this point, not on every page view. */
+    /* Off until admin-schema.sql has been run: without its four tables every
+       request below is a 404 in the visitor's console. */
+    if (!window.SITE_CONTENT_DB) return null;
+
     if (!window.supabaseWorthTrying || !window.supabaseWorthTrying('siteContent')) return null;
 
     const db = window.loadSupabase ? await window.loadSupabase() : null;

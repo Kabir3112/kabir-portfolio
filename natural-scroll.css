@@ -37,9 +37,3 @@
   .lab-links { margin-top: 0.3rem; gap: 0.3rem; }
   .lab-sublink { padding: 0.2rem 0.6rem; font-size: 0.66rem; }
 }
-
-/* One scroll, one section. Sections taller than the screen still scroll inside. */
-@media (min-width: 900px) and (min-height: 600px) {
-  html { scroll-snap-type: y mandatory; }
-  .panel, .now-lab { scroll-snap-align: start; scroll-snap-stop: always; }
-}
