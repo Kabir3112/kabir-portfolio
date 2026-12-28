@@ -1328,6 +1328,32 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 }
 .cards-grid--light .tl-card .card-link:hover { border-bottom-color: #3d6434; }
 
+/* Certificate preview: tall, so a few cards still fill the screen. The
+   canvas is drawn from page 1 of the PDF (see app.js). */
+.cert-preview {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  height: clamp(220px, 46vh, 640px);
+  margin-bottom: 0.6rem;
+  padding: 0.8rem;
+  background: #f4f2ea;
+  border-radius: 6px;
+  color: #3d6434;
+  font-family: var(--font-serif);
+  font-size: 3rem;
+}
+.cert-preview canvas {
+  position: absolute; inset: 0.8rem;
+  width: calc(100% - 1.6rem); height: calc(100% - 1.6rem);
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.14));
+}
+.cert-preview.has-preview span { display: none; }
+.cards-grid--light .tl-card .card-actions { margin-top: auto; }
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
+  .cert-preview { height: auto; aspect-ratio: 4 / 3; }
+}
+
 .loading-text { opacity: 0.38; font-size: 0.82rem; font-style: italic; }
 .error-text   { opacity: 0.6;  font-size: 0.82rem; color: #e06060; }
 

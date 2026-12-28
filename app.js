@@ -776,6 +776,45 @@ function renderCertificates(rows) {
   container.innerHTML = rows.map(buildCertCard).join('');
   prepareCardMotion(container);
   remeasure();
+  drawCertPreviews(container);
+}
+
+/* pdf.js is fetched only once a certificate preview comes near the screen. */
+const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+let pdfjsPromise;
+
+function drawCertPreviews(container) {
+  const draw = async el => {
+    try {
+      pdfjsPromise ||= import(`${PDFJS}pdf.min.mjs`).then(lib => {
+        lib.GlobalWorkerOptions.workerSrc = `${PDFJS}pdf.worker.min.mjs`;
+        return lib;
+      });
+      const pdfjs = await pdfjsPromise;
+      const pdf   = await pdfjs.getDocument(el.dataset.pdf).promise;
+      const page  = await pdf.getPage(1);
+      const viewport = page.getViewport({ scale: 1100 / page.getViewport({ scale: 1 }).width });
+      const canvas = document.createElement('canvas');
+      canvas.width  = viewport.width;
+      canvas.height = viewport.height;
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+      el.append(canvas);
+      el.classList.add('has-preview');
+      pdf.destroy();
+    } catch (err) {
+      console.warn('Certificate preview failed:', err);
+    }
+  };
+
+  const observer = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting).forEach(e => {
+      observer.unobserve(e.target);
+      draw(e.target);
+    });
+  }, { rootMargin: '100% 0px' });
+
+  container.querySelectorAll('.cert-preview[data-pdf]:not([data-pdf=""])')
+    .forEach(el => observer.observe(el));
 }
 
 async function loadProjects() {
@@ -1024,8 +1063,15 @@ function buildCertCard(c) {
 
   const rowId = c.id ? ` data-row-id="${escapeHtml(c.id)}" data-row-table="certificates"` : '';
 
+  /* Preview of the certificate itself. The initial stands in until the
+     PDF is drawn, and stays when there is no PDF to draw. */
+  const href = escapeHtml(rawPdf || rawCert);
+  const preview = `<${href ? `a href="${href}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"` : 'div'}
+      class="cert-preview" data-pdf="${escapeHtml(rawPdf)}"><span>${escapeHtml(rawTitle.charAt(0))}</span></${href ? 'a' : 'div'}>`;
+
   return `
     <article class="tl-card"${rowId}>
+      ${preview}
       ${badgeHtml}
       <h3 class="card-title">${title}</h3>
       ${issuer      ? `<p class="card-issuer">${issuer}</p>` : ''}

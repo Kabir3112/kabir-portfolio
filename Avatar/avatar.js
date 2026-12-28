@@ -11,9 +11,10 @@
  *
  * OPTIONS:
  *   lerpSpeed    {number}  0–1, smoothness of following. Lower = dreamier. Default: 0.08
- *   socketRadius {number}  Radius (px) of the visible eye socket white area.
- *                          The eyeball EDGE will never go beyond this boundary.
- *                          Calibration outputs the correct value automatically.
+ *   travel       {object}  How far an eye moves from its centre, in % of the eyeball's own size.
+ *   white        {object}  Half width/height of the white of the eye, same units. The iris is
+ *                          clipped to it, as if sliding under the eyelids.
+ *                          Never use px here: the avatar is drawn at many sizes.
  *   minDist      {number}  Min cursor distance before movement starts (prevents jitter). Default: 20
  *   idleDelay    {number}  ms before idle drift begins. Default: 2000
  */
@@ -23,13 +24,14 @@ class EyeTracker {
 
     this.opts = {
       lerpSpeed:    0.08,
-      socketRadius: 8,   // px — radius of the eye socket white area
+      travel:       { x: 33, y: 20 },
+      white:        { x: 76, y: 40 },
       minDist:      20,
       idleDelay:    2000,
       ...options,
     };
 
-    // Each eye tracks its own x/y offset independently
+    // Each eye tracks its own x/y offset (% of its size) independently
     this.eyes = [...container.querySelectorAll('.eyeball')].map(el => ({
       el,
       x: 0,
@@ -72,8 +74,16 @@ class EyeTracker {
   _centre() {
     for (const eye of this.eyes) {
       eye.x = eye.y = 0;
-      eye.el.style.transform = 'translate(-50%, -50%)';
+      this._draw(eye);
     }
+  }
+
+  /* All in %, so it scales with the avatar. The clip moves against the eye,
+     which keeps it still over the white. */
+  _draw({ el, x, y }) {
+    const { white } = this.opts;
+    el.style.transform = `translate(${x - 50}%, ${y - 50}%)`;
+    el.style.clipPath  = `ellipse(${white.x}% ${white.y}% at ${50 - x}% ${50 - y}%)`;
   }
 
   _sync() {
@@ -93,22 +103,16 @@ class EyeTracker {
 
   _tick() {
     const isIdle = (Date.now() - this.lastMoveAt) > this.opts.idleDelay;
+    const { travel } = this.opts;
 
     for (const eye of this.eyes) {
       let targetX, targetY;
 
-      // Half the eyeball's rendered width — used to keep the EDGE within the socket
-      const eyeballHalfSize = eye.el.getBoundingClientRect().width / 2;
-
-      // Max the CENTER can move = socket radius minus the eyeball's own radius
-      // This ensures the eyeball EDGE never exits the socket boundary
-      const effectiveMax = Math.max(0, this.opts.socketRadius - eyeballHalfSize);
-
       if (isIdle) {
         // Idle drift: gentle wander when mouse is inactive
         this.idleClock += 0.008;
-        targetX = Math.sin(this.idleClock)       * effectiveMax * 0.6;
-        targetY = Math.sin(this.idleClock * 0.7) * effectiveMax * 0.4;
+        targetX = Math.sin(this.idleClock)       * travel.x * 0.6;
+        targetY = Math.sin(this.idleClock * 0.7) * travel.y * 0.4;
       } else {
         this.idleClock = 0;
 
@@ -124,17 +128,17 @@ class EyeTracker {
           targetX = eye.x;
           targetY = eye.y;
         } else {
-          // Normalize direction, scale to effectiveMax
+          // Normalize direction, scale to the allowed travel
           const influence = Math.min(dist / 200, 1);
-          targetX = (dx / dist) * effectiveMax * influence;
-          targetY = (dy / dist) * effectiveMax * influence;
+          targetX = (dx / dist) * travel.x * influence;
+          targetY = (dy / dist) * travel.y * influence;
         }
       }
 
       eye.x = this._lerp(eye.x, targetX, this.opts.lerpSpeed);
       eye.y = this._lerp(eye.y, targetY, this.opts.lerpSpeed);
 
-      eye.el.style.transform = `translate(calc(-50% + ${eye.x}px), calc(-50% + ${eye.y}px))`;
+      this._draw(eye);
     }
 
     this._raf = requestAnimationFrame(this._frame);
@@ -148,7 +152,7 @@ class EyeTracker {
    *   3. Right eye CENTER
    *   4. Right eye socket EDGE
    *
-   * Console outputs ready-to-paste CSS and the correct socketRadius value.
+   * Console outputs ready-to-paste CSS.
    */
   _initDebugMode() {
     console.log(
@@ -191,18 +195,12 @@ class EyeTracker {
         // Eyeball image sized to the iris (~65% of full socket diameter)
         const diameterPct = (((avgRadius * 2) / rect.width) * 100 * 0.65).toFixed(1);
 
-        // socketRadius = the measured socket radius in px
-        // The JS uses this to keep the eyeball EDGE within bounds automatically
-        const socketRadius = Math.round(avgRadius);
-
         console.log('%c--- Copy this into avatar.css ---', 'color: lime; font-weight: bold');
         console.log(
           `.eye-left  { left: ${lCenter.xPct}%; top: ${lCenter.yPct}%; }\n` +
           `.eye-right { left: ${rCenter.xPct}%; top: ${rCenter.yPct}%; }\n` +
           `.eyeball   { width: ${diameterPct}%; }`
         );
-        console.log('%c--- Update socketRadius in avatar.js init ---', 'color: cyan; font-weight: bold');
-        console.log(`socketRadius: ${socketRadius},  // px — eyeball edge will never exit this boundary`);
       }
     });
   }
@@ -217,7 +215,6 @@ class EyeTracker {
 
 document.querySelectorAll('.avatar-wrapper').forEach(wrapper => {
   new EyeTracker(wrapper, {
-    lerpSpeed:    0.08,
-    socketRadius: 9,   // ← set this to the socket radius from calibration
+    lerpSpeed: 0.08,
   });
 });

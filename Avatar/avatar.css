@@ -8,6 +8,7 @@
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: auto 800 / 840; /* holds the eyes in place until the face loads */
   user-select: none;
   pointer-events: none;
   -webkit-user-drag: none;
@@ -19,6 +20,7 @@
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
+  transform: translate(-50%, -50%);
   will-change: transform;
 }
 
